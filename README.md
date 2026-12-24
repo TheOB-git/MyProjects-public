@@ -32,6 +32,12 @@ to help realise them are welcome.
   intermediate value, then reveal the computation. Plain HTML, CSS and
   JavaScript, no build step; see its own `README.md`.
 
+- [`qualiscore/`](qualiscore/): *QualiScore*, a food quality score that
+  compares products within their category instead of labelling foods as
+  good or bad. Methodological prototype 0.1, first category dark
+  chocolate: five weighted dimensions, transparency as part of quality,
+  no sensory evaluation.
+
 ## Collaborating
 
 Everything here is published to be seen. If an idea interests you and you want
