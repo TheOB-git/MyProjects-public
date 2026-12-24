@@ -16,6 +16,15 @@ to help realise them are welcome.
   nocturnal monologue recorded twenty minutes before dawn in a room that is
   itself a character. Drafts and documents from 2024 to 2025.
 
+## Research
+
+- [`palazzo-stefanini-code/`](palazzo-stefanini-code/): *The Code of
+  Palazzo Stefanini*, an encrypted inscription hidden in a fresco in
+  Cascina (Pisa), deciphered as eight verses of ottava rima rewriting
+  Angelica and Medoro and ending with the name Cecilia. Article in English
+  with photographs, digital tracing and the reconstructed cipher;
+  presentation also in Italian.
+
 ## Tools and experiments
 
 - [`predict-attention-weights/`](predict-attention-weights/): interactive

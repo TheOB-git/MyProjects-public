@@ -1,0 +1,557 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1400" height="600" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<style>
+.dot { fill: black; }
+.line { stroke: black; stroke-width: 1.5; fill: none; stroke-linecap: square; stroke-linejoin: miter; }
+</style>
+</defs>
+
+<g id="Neuter Shape">
+  <rect class="line" x="0" y="3" width="7" height="13"/>
+</g>
+
+<g id="a">
+  <path class="line" d="M7,3 L7,16 L0,16"/>
+</g>
+
+<g id="b">
+  <path class="line" d="M7,3 L7,16 L0,16"/>
+</g>
+
+<g id="c">
+  <path class="line" d="M0,3 L0,16 L7,16 L7,3"/>
+</g>
+
+<g id="d">
+  <path class="line" d="M0,3 L0,16 L7,16 L7,3"/>
+  <circle class="dot" cx="3.5" cy="12" r="1"/>
+</g>
+
+<g id="e">
+  <path class="line" d="M0,3 L0,16 L7,16"/>
+</g>
+
+<g id="f">
+  <path class="line" d="M0,3 L0,16 L7,16"/>
+  <circle class="dot" cx="3.5" cy="12" r="0.9"/>
+</g>
+
+<g id="g">
+  <path class="line" d="M0,3 L7,3 L7,16 L0,16"/>
+</g>
+
+<g id="h">
+  <path class="line" d="M0,3 L7,3 L7,16 L0,16"/>
+  <circle class="dot" cx="3.5" cy="12" r="0.9"/>
+</g>
+
+<g id="i">
+  <rect class="line" x="0" y="3" width="7" height="13"/>
+  
+</g>
+
+<g id="l">
+  <rect class="line" x="0" y="3" width="7" height="13"/>
+<circle class="dot" cx="3.5" cy="12" r="0.9"/>
+</g>
+
+<g id="m">
+  <path class="line" d="M7,3 L0,3 L0,16 L7,16"/>
+</g>
+
+<g id="n">
+  <path class="line" d="M7,3 L0,3 L0,16 L7,16"/>
+  <circle class="dot" cx="3.5" cy="12" r="0.9"/>
+</g>
+
+<g id="o">
+  <path class="line" d="M0,3 L7,3 L7,16"/>
+</g>
+
+<g id="p">
+  <path class="line" d="M0,3 L7,3 L7,16"/>
+  <circle class="dot" cx="3.5" cy="12" r="0.9"/>
+</g>
+
+<g id="q">
+  <path class="line" d="M0,16 L0,3 L7,3 L7,16"/>
+</g>
+
+<g id="r">
+  <path class="line" d="M0,16 L0,3 L7,3 L7,16"/>
+  <circle class="dot" cx="3.5" cy="12" r="0.9"/>
+</g>
+
+<g id="s">
+  <path class="line" d="M0,16 L0,3 L7,3"/>
+</g>
+
+<g id="t">
+  <path class="line" d="M0,16 L0,3 L7,3"/>
+</g>
+
+
+<g id="u">
+  <path class="line" d="M0,3 L0,13.5"/>
+  <path class="line" d="M6,3 L6,13.5"/>
+  <path class="line" d="M0,13.5 L2,15.5"/>
+  <path class="line" d="M6,13.5 L4,15.5"/>
+  <path class="line" d="M2,15.5 L4,15.5"/>
+</g>
+
+
+<g id="v">
+  <path class="line" d="M0,3 L3.5,16 L7,3"/>
+</g>
+
+<g id="z">
+  <path class="line" d="M0,3 L7,3 L0,16 L7,16"/>
+</g>
+
+
+<g id="A">
+<path class="line" d="M9,0 L9,21 L0,21"/>
+</g>
+
+<g id="B">
+  <path class="line" d="M9,0 L9,21 L0,21"/>
+</g>
+
+<g id="C">
+  <path class="line" d="M0,0 L0,21 L9,21 L9,0"/>
+</g>
+
+<g id="D">
+  <path class="line" d="M0,0 L0,21 L9,21 L9,0"/>
+  <circle class="dot" cx="4.5" cy="16" r="1"/> </g>
+
+<g id="E">
+  <path class="line" d="M0,0 L0,21 L9,21"/>
+</g>
+
+<g id="F">
+  <path class="line" d="M0,0 L0,21 L9,21"/>
+ <circle class="dot" cx="4.5" cy="16" r="1"/> </g>
+
+<g id="G">
+  <path class="line" d="M0,0 L9,0 L9,21 L0,21"/>
+</g>
+
+<g id="H">
+  <path class="line" d="M0,0 L9,0 L9,21 L0,21"/>
+ <circle class="dot" cx="4.5" cy="16" r="1"/> </g>
+
+<g id="I">
+  <rect class="line" x="0" y="0" width="9" height="21"/>
+</g>
+
+<g id="L">
+  <rect class="line" x="0" y="0" width="9" height="21"/>
+ <circle class="dot" cx="4.5" cy="13.4" r="1.2"/> </g>
+
+<g id="M">
+  <path class="line" d="M9,0 L0,0 L0,21 L9,21"/>
+</g>
+
+<g id="N">
+  <path class="line" d="M9,0 L0,0 L0,21 L9,21"/>
+ <circle class="dot" cx="4.5" cy="16" r="1"/> </g>
+
+<g id="O">
+  <path class="line" d="M0,0 L9,0 L9,21"/>
+</g>
+
+<g id="P">
+  <path class="line" d="M0,0 L9,0 L9,21"/>
+ <circle class="dot" cx="4.5" cy="16" r="1"/> </g>
+
+<g id="Q">
+  <path class="line" d="M0,21 L0,0 L9,0 L9,21"/>
+</g>
+
+<g id="R">
+  <path class="line" d="M0,21 L0,0 L9,0 L9,21"/>
+ <circle class="dot" cx="4.5" cy="16" r="1"/> </g>
+
+<g id="S">
+  <path class="line" d="M0,21 L0,0 L9,0"/>
+</g>
+
+<g id="T">
+  <path class="line" d="M0,21 L0,0 L9,0"/>
+</g>
+
+<g id="U">
+  <path class="line" d="M0,0 L0,1.95"/>   <path class="line" d="M1.29,12 L1.29,13.69 L2.57,15.25"/>   <path class="line" d="M2.57,15.25 L6.43,15.25"/>
+  <path class="line" d="M6.43,15.25 L7.71,13.69 L7.71,0"/> </g>
+
+<g id="V">
+  <path class="line" d="M0,0 L4.5,21 L9,0"/> </g>
+
+<g id="Z">
+  <path class="line" d="M0,0 L9,0 L0,21 L9,21"/> </g>
+
+
+
+
+
+
+<g id="apos">
+  <path class="line" d="M2,3 L2.5,6" stroke-width="1.5"/>
+</g>
+
+<g id="apos-maj">
+  <path class="line" d="M2,-3 L2.5,1" stroke-width="1.5"/>
+</g>
+<g id="comma">
+<!-- <path class="line" d="M2,15 L2,16 Q2.5,17 1,18" stroke-width="1.5"/>  -->
+<path class="line" d="M2,15 L2,14 Q2.5,19 1,22" stroke-width="1.5"/>
+</g>
+ 
+
+<g id="punto">
+  <circle class="dot" cx="2" cy="15.5" r="1.1"/>
+</g>
+
+<g transform="translate(20, 400)">
+  <text x="0" y="-8" font-family="Arial" font-size="9" fill="#888">A B C D E F G H I L M N O P Q R S T U V Z</text>
+  
+  <use href="#a" x="0"/>
+  <use href="#b" x="12"/>
+  <use href="#c" x="24"/>
+  <use href="#d" x="36"/>
+  <use href="#e" x="48"/>
+  <use href="#f" x="60"/>
+  <use href="#g" x="72"/>
+  <use href="#h" x="84"/>
+  <use href="#i" x="96"/>
+  <use href="#l" x="108"/>
+  <use href="#m" x="120"/>
+  <use href="#n" x="132"/>
+  <use href="#o" x="144"/>
+  <use href="#p" x="156"/>
+  <use href="#q" x="168"/>
+  <use href="#r" x="180"/>
+  <use href="#s" x="192"/>
+  <use href="#t" x="204"/>
+  <use href="#u" x="216"/>
+  <use href="#v" x="228"/>
+  <use href="#z" x="240"/>
+</g>
+
+<g transform="translate(20, 35)">
+  <text x="0" y="-11" font-family="Arial" font-size="9" fill="#888">Della sua bell'Angelica Medoro</text>
+  
+  <use href="#D" x="0" y="-8"/>
+  <use href="#e" x="13" y="-3"/>
+  <use href="#l" x="23" y="-3"/>
+  <use href="#l" x="33" y="-3"/>
+  <use href="#a" x="43" y="-3"/>
+  
+  <use href="#s" x="63" y="-3"/>
+  <use href="#u" x="73" y="-3"/>
+  <use href="#a" x="83" y="-3"/>
+  
+  <use href="#b" x="103" y="-3"/>
+  <use href="#e" x="113" y="-3"/>
+  <use href="#l" x="123" y="-3"/>
+  <use href="#l" x="133" y="-3"/>
+  <use href="#apos" x="143" y="-3"/>
+  
+  <use href="#A" x="153" y="-8"/>
+  <use href="#n" x="166" y="-3"/>
+  <use href="#g" x="176" y="-3"/>
+  <use href="#e" x="186" y="-3"/>
+  <use href="#l" x="196" y="-3"/>
+  <use href="#i" x="206" y="-3"/>
+  <use href="#c" x="216" y="-3"/>
+  <use href="#a" x="226" y="-3"/>
+  
+  <use href="#M" x="246" y="-8"/>
+  <use href="#e" x="259" y="-3"/>
+  <use href="#d" x="269" y="-3"/>
+  <use href="#o" x="279" y="-3"/>
+  <use href="#r" x="289" y="-3"/>
+  <use href="#o" x="299" y="-3"/>
+</g>
+
+<g transform="translate(20, 80)">
+   <text x="0" y="-11" font-family="Arial" font-size="9" fill="#888">Dapertutto scrivea il nome amato</text>
+  
+  <use href="#D" x="0" y="-8"/>
+  <use href="#a" x="13" y="-3"/>
+  <use href="#p" x="23" y="-3"/>
+  <use href="#e" x="33" y="-3"/>
+  <use href="#r" x="43" y="-3"/>
+  <use href="#t" x="53" y="-3"/>
+  <use href="#u" x="63" y="-3"/>
+  <use href="#t" x="73" y="-3"/>
+  <use href="#t" x="83" y="-3"/>
+  <use href="#o" x="93" y="-3"/>
+  
+  <use href="#s" x="113" y="-3"/>
+  <use href="#c" x="123" y="-3"/>
+  <use href="#r" x="133" y="-3"/>
+  <use href="#i" x="143" y="-3"/>
+  <use href="#v" x="153" y="-3"/>
+  <use href="#e" x="163" y="-3"/>
+  <use href="#a" x="173" y="-3"/>
+  
+  <use href="#i" x="193" y="-3"/>
+  <use href="#l" x="203" y="-3"/>
+  
+  <use href="#n" x="223" y="-3"/>
+  <use href="#o" x="233" y="-3"/>
+  <use href="#m" x="243" y="-3"/>
+  <use href="#e" x="253" y="-3"/>
+  
+  <use href="#a" x="273" y="-3"/>
+  <use href="#m" x="283" y="-3"/>
+  <use href="#a" x="293" y="-3"/>
+  <use href="#t" x="303" y="-3"/>
+  <use href="#o" x="313" y="-3"/>
+</g>
+
+<g transform="translate(20, 125)">
+   <text x="0" y="-11" font-family="Arial" font-size="9" fill="#888">O faggio fosse o duro sasso, o alloro</text>
+  
+  <use href="#O" x="0" y="-8"/>
+  
+  <use href="#f" x="23" y="-3"/>
+  <use href="#a" x="33" y="-3"/>
+  <use href="#g" x="43" y="-3"/>
+  <use href="#g" x="53" y="-3"/>
+  <use href="#i" x="63" y="-3"/>
+  <use href="#o" x="73" y="-3"/>
+  
+  <use href="#f" x="93" y="-3"/>
+  <use href="#o" x="103" y="-3"/>
+  <use href="#s" x="113" y="-3"/>
+  <use href="#s" x="123" y="-3"/>
+  <use href="#e" x="133" y="-3"/>
+  
+  <use href="#o" x="153" y="-3"/>
+  
+  <use href="#d" x="173" y="-3"/>
+  <use href="#u" x="183" y="-3"/>
+  <use href="#r" x="193" y="-3"/>
+  <use href="#o" x="203" y="-3"/>
+  
+  <use href="#s" x="223" y="-3"/>
+  <use href="#a" x="233" y="-3"/>
+  <use href="#s" x="243" y="-3"/>
+  <use href="#s" x="253" y="-3"/>
+  <use href="#o" x="263" y="-3"/>
+  <use href="#comma" x="273" y="-3"/>
+  <use href="#o" x="293" y="-3"/>
+  
+  <use href="#a" x="313" y="-3"/>
+  <use href="#l" x="323" y="-3"/>
+  <use href="#l" x="333" y="-3"/>
+  <use href="#o" x="343" y="-3"/>
+  <use href="#r" x="353" y="-3"/>
+  <use href="#o" x="363" y="-3"/>
+</g>
+
+<g transform="translate(20, 170)">
+   <text x="0" y="-11" font-family="Arial" font-size="9" fill="#888">Era a sì tenero offizio destinato,</text>
+  
+  <use href="#E" x="0" y="-8"/>
+  <use href="#r" x="13" y="-3"/>
+  <use href="#a" x="23" y="-3"/>
+  
+  <use href="#a" x="43" y="-3"/>
+  
+  <use href="#s" x="63" y="-3"/>
+  <use href="#i" x="73" y="-3"/>
+  
+  <use href="#t" x="93" y="-3"/>
+  <use href="#e" x="103" y="-3"/>
+  <use href="#n" x="113" y="-3"/>
+  <use href="#e" x="123" y="-3"/>
+  <use href="#r" x="133" y="-3"/>
+  <use href="#o" x="143" y="-3"/>
+  
+  <use href="#o" x="163" y="-3"/>
+  <use href="#f" x="173" y="-3"/>
+  <use href="#f" x="183" y="-3"/>
+  <use href="#i" x="193" y="-3"/>
+  <use href="#z" x="203" y="-3"/>
+  <use href="#i" x="213" y="-3"/>
+  <use href="#o" x="223" y="-3"/>
+  
+  <use href="#d" x="243" y="-3"/>
+  <use href="#e" x="253" y="-3"/>
+  <use href="#s" x="263" y="-3"/>
+  <use href="#t" x="273" y="-3"/>
+  <use href="#i" x="283" y="-3"/>
+  <use href="#n" x="293" y="-3"/>
+  <use href="#a" x="303" y="-3"/>
+  <use href="#t" x="313" y="-3"/>
+  <use href="#o" x="323" y="-3"/>
+  <use href="#comma" x="333" y="-3"/>
+</g>
+
+<g transform="translate(20, 215)">
+   <text x="0" y="-11" font-family="Arial" font-size="9" fill="#888">S'egli Angelica amo' un altra i adoro</text>
+  
+  <use href="#S" x="0" y="-8"/>
+  <use href="#apos-maj" x="12" y="-3"/>
+  <use href="#e" x="20" y="-3"/>
+  <use href="#g" x="30" y="-3"/>
+  <use href="#l" x="40" y="-3"/>
+  <use href="#i" x="50" y="-3"/>
+  
+  <use href="#A" x="70" y="-8"/>
+  <use href="#n" x="83" y="-3"/>
+  <use href="#g" x="93" y="-3"/>
+  <use href="#e" x="103" y="-3"/>
+  <use href="#l" x="113" y="-3"/>
+  <use href="#i" x="123" y="-3"/>
+  <use href="#c" x="133" y="-3"/>
+  <use href="#a" x="143" y="-3"/>
+  
+  <use href="#a" x="163" y="-3"/>
+  <use href="#m" x="173" y="-3"/>
+  <use href="#o" x="183" y="-3"/>
+  <use href="#apos" x="193" y="-3"/>
+  
+  <use href="#u" x="211" y="-3"/>
+  <use href="#n" x="221" y="-3"/>
+  
+  <use href="#a" x="241" y="-3"/>
+  <use href="#l" x="251" y="-3"/>
+  <use href="#t" x="261" y="-3"/>
+  <use href="#r" x="271" y="-3"/>
+  <use href="#a" x="281" y="-3"/>
+  
+  <use href="#i" x="301" y="-3"/>
+  
+  <use href="#a" x="321" y="-3"/>
+  <use href="#d" x="331" y="-3"/>
+  <use href="#o" x="341" y="-3"/>
+  <use href="#r" x="351" y="-3"/>
+  <use href="#o" x="361" y="-3"/>
+</g>
+
+<g transform="translate(20, 260)">
+   <text x="0" y="-11" font-family="Arial" font-size="9" fill="#888">Se corrisposto fu' io son riamato</text>
+  
+  <use href="#S" x="0" y="-8"/>
+  <use href="#e" x="13" y="-3"/>
+  
+  <use href="#c" x="33" y="-3"/>
+  <use href="#o" x="43" y="-3"/>
+  <use href="#r" x="53" y="-3"/>
+  <use href="#r" x="63" y="-3"/>
+  <use href="#i" x="73" y="-3"/>
+  <use href="#s" x="83" y="-3"/>
+  <use href="#p" x="93" y="-3"/>
+  <use href="#o" x="103" y="-3"/>
+  <use href="#s" x="113" y="-3"/>
+  <use href="#t" x="123" y="-3"/>
+  <use href="#o" x="133" y="-3"/>
+  
+  <use href="#f" x="153" y="-3"/>
+  <use href="#u" x="163" y="-3"/>
+  <use href="#apos" x="173" y="-3"/>
+  
+  <use href="#i" x="191" y="-3"/>
+  <use href="#o" x="201" y="-3"/>
+  
+  <use href="#s" x="221" y="-3"/>
+  <use href="#o" x="231" y="-3"/>
+  <use href="#n" x="241" y="-3"/>
+  
+  <use href="#r" x="261" y="-3"/>
+  <use href="#i" x="271" y="-3"/>
+  <use href="#a" x="281" y="-3"/>
+  <use href="#m" x="291" y="-3"/>
+  <use href="#a" x="301" y="-3"/>
+  <use href="#t" x="311" y="-3"/>
+  <use href="#o" x="321" y="-3"/>
+</g>
+
+<g transform="translate(20, 305)">
+   <text x="0" y="-11" font-family="Arial" font-size="9" fill="#888">Onde il nome qui' suo iscrivo anche io,</text>
+  
+  <use href="#O" x="0" y="-8"/>
+  <use href="#n" x="13" y="-3"/>
+  <use href="#d" x="23" y="-3"/>
+  <use href="#e" x="33" y="-3"/>
+  
+  <use href="#i" x="53" y="-3"/>
+  <use href="#l" x="63" y="-3"/>
+  
+  <use href="#n" x="83" y="-3"/>
+  <use href="#o" x="93" y="-3"/>
+  <use href="#m" x="103" y="-3"/>
+  <use href="#e" x="113" y="-3"/>
+  
+  <use href="#q" x="133" y="-3"/>
+  <use href="#u" x="143" y="-3"/>
+  <use href="#i" x="153" y="-3"/>
+  <use href="#apos" x="163" y="-3"/>
+  
+  <use href="#s" x="181" y="-3"/>
+  <use href="#u" x="191" y="-3"/>
+  <use href="#o" x="201" y="-3"/>
+  
+  <use href="#i" x="221" y="-3"/>
+  <use href="#s" x="231" y="-3"/>
+  <use href="#c" x="241" y="-3"/>
+  <use href="#r" x="251" y="-3"/>
+  <use href="#i" x="261" y="-3"/>
+  <use href="#v" x="271" y="-3"/>
+  <use href="#o" x="281" y="-3"/>
+  
+  <use href="#a" x="301" y="-3"/>
+  <use href="#n" x="311" y="-3"/>
+  <use href="#c" x="321" y="-3"/>
+  <use href="#h" x="331" y="-3"/>
+  <use href="#apos" x="343" y="-3"/>
+
+  
+  <use href="#i" x="361" y="-3"/>
+  <use href="#o" x="371" y="-3"/>
+  <use href="#comma" x="381" y="-3"/>
+</g>
+
+<g transform="translate(20, 350)">
+   <text x="0" y="-11" font-family="Arial" font-size="9" fill="#888">e CECILIA qui scrivo Idolo mio.</text>
+  
+  <use href="#E" x="0" y="-8"/>
+  <use href="#C" x="20" y="-8"/>
+  <use href="#E" x="33" y="-8"/>
+  <use href="#C" x="46" y="-8"/>
+  <use href="#I" x="59" y="-8"/>
+  <use href="#L" x="72" y="-8"/>
+  <use href="#I" x="85" y="-8"/>
+  <use href="#A" x="98" y="-8"/>
+  
+  <use href="#q" x="121" y="-3"/>
+  <use href="#u" x="131" y="-3"/>
+  <use href="#i" x="141" y="-3"/>
+  <use href="#apos" x="151" y="-3"/>
+ 
+  <use href="#s" x="171" y="-3"/>
+  <use href="#c" x="181" y="-3"/>
+  <use href="#r" x="191" y="-3"/>
+  <use href="#i" x="201" y="-3"/>
+  <use href="#v" x="211" y="-3"/>
+  <use href="#o" x="221" y="-3"/>
+  
+  <use href="#I" x="241" y="-8"/>
+  <use href="#d" x="254" y="-3"/>
+  <use href="#o" x="264" y="-3"/>
+  <use href="#l" x="274" y="-3"/>
+  <use href="#o" x="284" y="-3"/>
+  
+  <use href="#m" x="304" y="-3"/>
+  <use href="#i" x="314" y="-3"/>
+  <use href="#o" x="324" y="-3"/>
+  <use href="#punto" x="334" y="-3"/>
+</g>
+
+</svg>
