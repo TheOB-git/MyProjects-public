@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Predict Attention Weights</title>
+<meta name="description" content="An interactive lab for scaled dot-product attention: predict each intermediate value, then reveal the computation." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Interactive lab · one mechanism</div>
+    <h1>Predict the attention weights</h1>
+    <p class="lede">Scaled dot-product attention, computed live from vectors you edit. At each of the four steps you first enter a numerical prediction; only then is the computed result revealed, next to your prediction. Approximate predictions are the point: the difference is the information.</p>
+    <div class="formula-hero" aria-label="Attention formula">
+      <div class="big">Attention(Q, K, V) = <span class="hl-a">softmax</span>( <span class="hl-s">QK<sup>T</sup> / √d<sub>k</sub></span> ) V</div>
+      <div class="formula-legend">
+        <span><span class="dot s"></span><b>Scores</b> QK<sup>T</sup>, then scaled</span>
+        <span><span class="dot a"></span><b>Weights</b> softmax, row by row</span>
+        <span><span class="dot o"></span><b>Output</b> weighted sum of V rows</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="setup-col stack">
+      <section class="card" aria-labelledby="setup-h">
+        <h2 id="setup-h">Setup: three tokens, given Q, K, V</h2>
+        <p class="sub">Q, K and V are given directly, so this lab isolates the attention mechanism itself. How Q, K, V are produced from token embeddings (learned projections) is outside its scope. Here n = 3 tokens, d<sub>k</sub> = 2, d<sub>v</sub> = 2. Every number below is editable.</p>
+
+        <div class="matrices">
+          <div class="matrix">
+            <div class="matrix-head"><span class="name">Tokens</span><span class="dim">labels only</span></div>
+            <div id="tokenInputs"></div>
+          </div>
+          <div class="matrix">
+            <div class="matrix-head"><span class="name">Q · queries</span><span class="dim">3 × 2</span></div>
+            <div id="qMatrix"></div>
+          </div>
+          <div class="matrix">
+            <div class="matrix-head"><span class="name">K · keys</span><span class="dim">3 × 2</span></div>
+            <div id="kMatrix"></div>
+          </div>
+          <div class="matrix">
+            <div class="matrix-head"><span class="name">V · values</span><span class="dim">3 × 2</span></div>
+            <div id="vMatrix"></div>
+          </div>
+        </div>
+
+        <div class="analogy"><b>Analogy, not the definition:</b> a query can be pictured as what a token is looking for, a key as what a token advertises, and a value as what a token contributes if attended to. The mechanism itself is only the arithmetic in the four steps; nothing in it understands words.</div>
+
+        <div class="control-block">
+          <h3 id="query-h">Query row under examination</h3>
+          <div class="segmented" id="querySelector" role="group" aria-labelledby="query-h"></div>
+          <p class="hint">Attention is computed one query row at a time. Each row has its own predictions: switching to a new row hides its results again until you predict them.</p>
+        </div>
+
+        <div class="control-block">
+          <h3>Scaling factor</h3>
+          <div class="switch-row">
+            <div>
+              <div><strong>Divide scores by √d<sub>k</sub></strong></div>
+              <div class="desc" id="scalingDesc">On: divisor = √2 ≈ 1.414. Off: divisor = 1.</div>
+            </div>
+            <input type="checkbox" class="switch-input" id="scalingToggle" checked aria-label="Divide scores by square root of d k">
+          </div>
+          <div class="slider-row">
+            <label for="divisorRange" style="font-size:.92rem">Exploration divisor <span style="color:var(--muted)">(standard value √2 ≈ 1.414)</span></label>
+            <div class="divisor-readout" id="divisorReadout">÷ 1.414</div>
+          </div>
+          <input type="range" id="divisorRange" min="0.5" max="4" step="0.01" value="1.4142" aria-label="Exploration divisor">
+          <p class="hint">The slider generalises the divisor so you can feel its effect; the standard mechanism fixes it at √d<sub>k</sub>. Larger divisors flatten the weights, smaller divisors sharpen them. After a step is revealed, edits and this toggle update it live. Use “Predict again” to hide results and redo a row.</p>
+          <div class="btn-row">
+            <button class="btn" id="resetPredictions" type="button">Predict again (this row)</button>
+            <button class="btn" id="resetAll" type="button">Restore starting values</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="card" aria-label="Progress">
+        <div class="progress" id="progress"></div>
+        <p class="hint" id="progressHint" style="margin-bottom:0"></p>
+      </section>
+      <div id="steps" class="stack"></div>
+
+      <section class="card" aria-labelledby="explore-h">
+        <h2 id="explore-h">Explore, after revealing</h2>
+        <p class="sub">These experiments change the inputs and update every revealed step live. They unlock once the output for the selected query row has been revealed, so they cannot spoil a prediction.</p>
+        <div class="experiments">
+          <button class="exp" id="expDouble" type="button"><b>Double the selected query</b><span>Scores double. Watch the softmax sharpen, then check whether scaling softens that effect.</span></button>
+          <button class="exp" id="expZero" type="button"><b>Zero the selected query</b><span>All scores become 0, so softmax must return the uniform distribution: 1/3, 1/3, 1/3.</span></button>
+          <button class="exp" id="expSameKeys" type="button"><b>Make all keys identical</b><span>Equal keys give equal scores for every query, hence uniform weights regardless of Q.</span></button>
+          <button class="exp" id="expSwapV" type="button"><b>Swap values, keep Q and K</b><span>Weights stay fixed while the output changes: V affects what is mixed, not how much.</span></button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <p>Numerical note: softmax is computed in the stable form exp(z<sub>i</sub> − m) / Σ<sub>j</sub> exp(z<sub>j</sub> − m), where m is the largest scaled score in the row. Subtracting m changes nothing mathematically, since the factor exp(−m) cancels, and it prevents overflow for large scores. Displayed values are rounded; row sums are computed before rounding, so a displayed row can appear to sum to 0.999 or 1.001.</p>
+  </footer>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>

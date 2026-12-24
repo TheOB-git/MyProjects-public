@@ -1,0 +1,35 @@
+# Inglese
+
+> Bozza di lavoro di *Risonanze* di Oliviero Bagnoli, esportata da Google Drive il 24 dicembre 2026.
+> Documento sorgente: `RISONANZE - Versioni`, scheda madre: `Risonanze 19.0`. Ultima modifica del documento sorgente: 7 ottobre 2026.
+> Testo non revisionato per la pubblicazione; le versioni possono contraddirsi.
+
+---
+
+#### **Resonances**
+**Complete Synopsis**
+Marco is passionate about analog audio and hosts a podcast dedicated to restoring old devices and exploring forgotten recording formats, such as the Tefifon, dictaphones, and other systems that have long disappeared.
+He has always suffered from intense déjà vu experiences, brief flashes of familiarity that he considers nothing more than a strange peculiarity of his own mind. For many years, he has also lived with the absence of his father, Paolo, who disappeared when Marco was still young under circumstances that were never fully explained. The official version claims that Paolo voluntarily walked away, but Marco has never truly believed it.
+One day, he receives a package that had been prepared many years earlier. Inside, he finds an old wire recorder, several reels, the diary of his grandfather Ettore, and a note containing a single word: **“Listen.”** The handwriting appears to belong to his father.
+Convinced that Paolo is still alive and attempting to communicate with him, Marco decides to document every discovery on his podcast, transforming his search into an investigation shared with his listeners. As he restores the reels and studies Ettore’s diary, he becomes increasingly convinced that, somehow, his father is listening to his broadcasts.
+Marco knows his grandfather only through family stories. Ettore was considered a brilliant man, but also someone obsessed with waves and the physics of sound, to the point of being regarded as insane. In the 1930s, he modified a wire recorder using a rare material of meteoritic origin, convinced that time was not a uniform dimension but a cyclical phenomenon, crossed by periodic fluctuations of energy. He called the moments of maximum energy **Zenith**, and those of minimum energy **Nadir**, claiming that during these rare windows the boundary between different eras became permeable.
+The first reels seem only to confirm his gradual mental decline. They contain technical experiments, notes, and increasingly obsessive reflections. Then, impossible anomalies begin to emerge. On the original recordings appear sounds that should not exist: isolated words, noises, interference, and fragments of conversations belonging to different periods of time, as if multiple realities had been imprinted simultaneously onto the same tape.
+The diary suggests a disturbing hypothesis. The recorder is not a time machine, but a receiver capable, under exceptional conditions, of intercepting sound waves originating from another point in the same temporal oscillation.
+Many years earlier, Ettore had accidentally activated the device during one of these rare moments. At that instant, he heard voices coming from the future, including those of his son Paolo and a grandson who had not yet been born. The experiment, apparently impossible to reproduce, had created an invisible anomaly destined to spread through the following generations.
+That discovery slowly consumed Ettore. Isolated from everyone, he spent the rest of his life trying to understand what he had heard, leaving behind only fragmented notes and incomprehensible recordings.
+Many years later, Paolo will inherit that legacy. By studying his father’s work, he manages to reproduce the experiment and intercepts a transmission coming from the future: it is the voice of an adult Marco, describing in his podcast the investigation into the mysterious package he has just received.
+That is when Paolo understands the truth. That future exists only because Ettore, decades earlier, activated the recorder. The anomaly does not simply connect two different eras; it has transformed time itself into a cycle destined to repeat forever.
+Paolo attempts to interrupt the phenomenon during the next Zenith. The experiment fails. Instead of breaking the anomaly, he is absorbed by it.
+From that moment on, every death becomes a new beginning. He relives his entire existence while retaining the complete memory of all previous iterations. Millions of lifetimes pass in this way, one after another. Paolo accumulates an immeasurable amount of knowledge, but it is never complete. He does not observe time from the outside; he continues to experience it from within, unable to know whether his choices will ever finally lead to a different outcome.
+Marco, on the other hand, begins again each time without any memory. His déjà vu experiences are only faint traces of previous iterations, fragments of experiences lived by other versions of himself that resurface without explanation.
+For most of the story, Marco interprets every clue incorrectly. He believes that his father survived and is trying to reunite with him. Each new recording seems to confirm that hope.
+The truth is very different.
+Paolo is not trying to be saved. He knows that it is impossible. After millions of cycles, he has understood that the only unpredictable element in the entire system is his son. For this reason, he never tries to tell Marco what to do. Instead, he limits himself to leaving behind small details, throughout his entire life: memories, words, and carefully constructed coincidences developed throughout countless iterations, hoping that they will create within Marco the emotional journey necessary to lead him, naturally, toward a specific choice.
+All the clues scattered throughout the story do not exist to reunite father and son, but to prepare Marco for the most painful decision of his life.
+When the next Nadir arrives, Marco discovers that he is the last remaining point capable of altering the fate of the anomaly. He can finally break the cycle by destroying the connection created when the recorder was first activated. But doing so will also erase the reality generated by that anomaly: his life, his relationships, and perhaps even himself.
+If, instead, he chooses not to intervene, everything will begin again from the start. Marco will forget everything. Paolo, once again, will carry the weight of millions of lives and patiently begin preparing his son for yet another attempt.
+The true heart of the story is not the mystery of the recorder, but the relationship between a father and a son.
+Paolo has spent an eternity trying to save Marco. In order to succeed, he must convince him to choose his own disappearance.
+Marco, on the other hand, must decide whether to sacrifice the only reality he has ever known for another reality, perhaps a better one, whose existence no one can ever truly prove.
+The final episode of the podcast cuts off only moments before the final decision. Only one question remains.
+Did Paolo truly leave Marco the freedom to choose, or did millions of iterations allow him to construct the perfect manipulation?
