@@ -38,6 +38,14 @@ to help realise them are welcome.
   chocolate: five weighted dimensions, transparency as part of quality,
   no sensory evaluation.
 
+- [`health-takeout-cleaner/`](health-takeout-cleaner/): *Health Takeout
+  Cleaner*, a local tool that turns a Google Takeout (Fit / Google Health)
+  or Fitbit export into clean, human-readable CSV data: full inventory,
+  per-metric files, one row per day for joining with food diaries and gym
+  apps, deduplication with a log, and a report with charts. Python 3
+  standard library only, runs on your own computer, original export never
+  modified. Presentation in English and Italian.
+
 ## Collaborating
 
 Everything here is published to be seen. If an idea interests you and you want
