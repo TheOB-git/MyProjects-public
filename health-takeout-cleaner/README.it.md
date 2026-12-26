@@ -3,7 +3,8 @@
 *Un tool locale che trasforma un export Google Takeout (Fit / Google
 Health) o Fitbit in dati puliti, leggibili e riutilizzabili.*
 
-[English presentation](README.md) · [Istruzioni dettagliate](ISTRUZIONI.md)
+[English presentation](README.md) · [Scheda riassuntiva](SCHEDA.md) ·
+[Istruzioni dettagliate](ISTRUZIONI.md)
 
 ## Il problema
 
