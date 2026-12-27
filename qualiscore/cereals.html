@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>QualiScore Cereal Comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650;8..60,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  button, select, summary, input { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  :root{
+    --bg:#f7f4ec; --panel:#fffdf7; --panel2:#f1ebdd; --ink:#211c12; --muted:#6d6350;
+    --line:#ddd3bd; --accent:#9a6206; --accent-ink:#7c4d02; --good:#2e6b34; --bad:#a63a2a;
+    --qs:#8a5a00; --shadow:0 1px 2px rgba(60,45,10,.08),0 8px 28px rgba(60,45,10,.07);
+    --nA:#038141; --nB:#85bb2f; --nC:#fecb02; --nD:#ee8100; --nE:#e63e11;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#171410; --panel:#211d16; --panel2:#2a251c; --ink:#f0e9da; --muted:#b3a88f;
+      --line:#3d362a; --accent:#e0a83c; --accent-ink:#e8b654; --good:#7fc98a; --bad:#e88a76; --qs:#e0a83c;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.5}
+  main{max-width:1120px;margin:0 auto;padding:28px 18px 72px}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.12;margin:0}
+  h1{font-size:clamp(2rem,5.2vw,3.4rem);font-weight:800;letter-spacing:-.01em}
+  h2{font-size:clamp(1.45rem,3vw,2rem);font-weight:650;margin-bottom:10px}
+  h3{font-size:1.15rem;font-weight:650}
+  p{margin:0 0 12px}
+  a{color:var(--accent-ink);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .lede{font-size:1.08rem;max-width:46rem;margin-top:14px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+  .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;font-size:.83rem;color:var(--muted)}
+  .chip strong{color:var(--ink);font-weight:600}
+  section{margin-top:44px}
+  .rule{border:0;border-top:2px solid var(--ink);margin:0 0 18px;opacity:.85}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+  .controls .lbl{font-size:.85rem;color:var(--muted);margin-right:2px}
+  button.sortbtn{font:inherit;font-size:.9rem;font-weight:600;border:1px solid var(--line);background:var(--panel);
+    color:var(--ink);border-radius:999px;padding:7px 16px;cursor:pointer}
+  button.sortbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  table{border-collapse:collapse;width:100%;font-size:.94rem}
+  th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+  thead th{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--panel2)}
+  tbody tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .pname{font-weight:600}
+  .pbrand{color:var(--muted);font-size:.85rem}
+  .qscore{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.12rem;color:var(--qs)}
+  .rank{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.85rem}
+  .letter{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;
+    font-weight:700;color:#fff;font-size:1rem;vertical-align:middle}
+  .letter.C{color:#3a2f00}
+  .npts{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--muted);margin-left:6px}
+  .delta{font-family:"IBM Plex Mono",monospace;font-weight:600}
+  .delta.up{color:var(--good)} .delta.down{color:var(--bad)} .delta.flat{color:var(--muted)}
+  .conf{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted);white-space:nowrap}
+  .added-tag{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-ink);
+    border:1px solid var(--accent);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+  tr.detail-row td{background:var(--panel2);padding:0}
+  .detail{padding:18px}
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){ .detail-grid{grid-template-columns:1fr} }
+  .detail h4{margin:0 0 8px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .kv{display:grid;grid-template-columns:1fr auto;gap:3px 14px;font-size:.9rem}
+  .kv dt{color:var(--muted)} .kv dd{margin:0;font-family:"IBM Plex Mono",monospace;text-align:right}
+  .ingredients{font-size:.88rem;color:var(--muted);margin-top:10px}
+  .dim{margin-bottom:12px}
+  .dim-head{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+  .dim-head .pts{font-family:"IBM Plex Mono",monospace;color:var(--qs)}
+  .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:4px 0 4px}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+  .dim p{font-size:.87rem;color:var(--muted);margin:0}
+  .drivers{font-size:.92rem}
+  .drivers li{margin-bottom:6px}
+  .src{font-size:.85rem;color:var(--muted);margin-top:14px}
+  button.toggle{font:inherit;font-size:.85rem;font-weight:600;background:none;border:1px solid var(--line);
+    border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);white-space:nowrap}
+  button.toggle:hover{border-color:var(--accent)}
+  .chart-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px}
+  .chart-card svg{width:100%;height:auto;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.85rem;color:var(--muted);margin-top:10px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:820px){ .cols{grid-template-columns:1fr} }
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px}
+  .card p,.card li{font-size:.94rem}
+  ul.tight{margin:0;padding-left:18px} ul.tight li{margin-bottom:7px}
+  .rubric td:first-child{font-weight:600;white-space:nowrap}
+  form .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 16px}
+  @media(max-width:820px){ form .grid{grid-template-columns:1fr 1fr} }
+  @media(max-width:520px){ form .grid{grid-template-columns:1fr} }
+  label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+  label .hint{font-weight:400;color:var(--muted)}
+  input,select{width:100%;font:inherit;font-size:.95rem;padding:8px 10px;border:1px solid var(--line);
+    border-radius:8px;background:var(--bg);color:var(--ink)}
+  input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .form-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+  button.primary{font:inherit;font-weight:700;background:var(--ink);color:var(--bg);border:0;border-radius:10px;
+    padding:11px 22px;cursor:pointer}
+  button.ghost{font:inherit;font-weight:600;background:none;border:1px solid var(--line);color:var(--ink);
+    border-radius:10px;padding:10px 18px;cursor:pointer}
+  #preview{font-size:.95rem}
+  #preview .qscore{font-size:1.3rem}
+  .note{font-size:.87rem;color:var(--muted)}
+  .findings{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:820px){ .findings{grid-template-columns:1fr} }
+  .finding{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+  .finding .big{font-family:"Source Serif 4",serif;font-size:1.6rem;font-weight:800;line-height:1.15;margin-bottom:8px}
+  .finding p{font-size:.92rem;color:var(--muted);margin:0}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;font-size:.87rem;color:var(--muted)}
+  @media(max-width:760px){
+    thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tbody tr{border-bottom:1px solid var(--line);padding:10px 4px}
+    td{border:0;padding:4px 12px}
+    td.num{text-align:left}
+    td::before{content:attr(data-l);display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+    td.pcell::before{content:none}
+    tr.detail-row{padding:0}
+    .detail{padding:14px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Two scores, one shelf of cereals</h1>
+    <p class="lede">A test bench for QualiScore, applied to breakfast cereals sold in Dutch supermarkets.
+    Nutri-Score asks how a product's nutrient profile compares; QualiScore asks how good the product is
+    <em>as a product</em>, against others of the same kind. This page scores the same eleven cereals both ways,
+    per 100&nbsp;g, and shows exactly which label inputs drive each ranking, and where the two rankings part company.</p>
+    <div class="meta">
+      <span class="chip">Category: <strong>breakfast cereals (ontbijtgranen)</strong></span>
+      <span class="chip">Basis: <strong>per 100 g</strong></span>
+      <span class="chip">Nutri-Score: <strong>updated 2023 algorithm</strong>, in force in the Netherlands since 1 Jan 2024</span>
+      <span class="chip">Labels read: <strong>27 December 2026</strong></span>
+    </div>
+    <p class="note">QualiScore is intrinsic quality within the category, independent of price, of Nutri-Score and of food
+    safety. No sensory evaluation. Producer silence about origin, proportions or process counts as a disadvantage.
+    Data Confidence is reported separately and never folded into the score. Scores and ranking drivers only:
+    nothing here is a health claim or dietary advice.</p>
+  </header>
+
+  <section aria-labelledby="findings-h">
+    <hr class="rule">
+    <h2 id="findings-h">Where the rankings diverge</h2>
+    <div class="findings" id="findings"></div>
+  </section>
+
+  <section aria-labelledby="rank-h">
+    <hr class="rule">
+    <h2 id="rank-h">The bench: eleven cereals, both rankings</h2>
+    <p>Open any product for its evaluation sheet: the sourced label inputs, the Nutri-Score point breakdown,
+    the five QualiScore dimensions with their drivers, and the specific inputs behind any rank difference.</p>
+    <div class="controls" role="group" aria-label="Sort ranking">
+      <span class="lbl">Sort by</span>
+      <button class="sortbtn" data-sort="qs" aria-pressed="true">QualiScore rank</button>
+      <button class="sortbtn" data-sort="nutri" aria-pressed="false">Nutri-Score rank</button>
+      <button class="sortbtn" data-sort="div" aria-pressed="false">Largest divergence</button>
+    </div>
+    <div class="tablewrap">
+      <table id="ranktable">
+        <thead><tr>
+          <th>Product</th>
+          <th class="num">QualiScore /100</th>
+          <th class="num">QS rank</th>
+          <th>Nutri-Score</th>
+          <th class="num">Nutri rank</th>
+          <th class="num">Rank gap</th>
+          <th>Data confidence</th>
+          <th><span class="rank">sheet</span></th>
+        </tr></thead>
+        <tbody id="rankbody"></tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">Rank gap = Nutri-Score rank minus QualiScore rank. Positive means QualiScore
+    places the product higher than Nutri-Score does. Ties share a rank. Nutri-Score points: lower is a better letter
+    (A&nbsp;≤&nbsp;0, B&nbsp;1–2, C&nbsp;3–10, D&nbsp;11–18, E&nbsp;≥&nbsp;19).</p>
+  </section>
+
+  <section aria-labelledby="chart-h">
+    <hr class="rule">
+    <h2 id="chart-h">Rank against rank</h2>
+    <div class="chart-card">
+      <div id="bump"></div>
+      <div class="legend">
+        <span>Left: QualiScore rank (1 = highest quality in category)</span>
+        <span>Right: Nutri-Score rank (1 = lowest points)</span>
+        <span>Crossing lines are the divergences worth opening.</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="add-h">
+    <hr class="rule">
+    <h2 id="add-h">Add a cereal from its label</h2>
+    <p>Enter the per-100&nbsp;g values from a pack. Both scores and the product's place in both rankings
+    recalculate as you type; adding it inserts it into the bench above for this session.</p>
+    <div class="card">
+      <form id="addform" novalidate>
+        <div class="grid">
+          <div><label for="f-name">Product name</label><input id="f-name" type="text" placeholder="e.g. Jumbo Krokante muesli naturel" autocomplete="off"></div>
+          <div><label for="f-energy">Energy, kJ /100 g</label><input id="f-energy" type="number" min="0" step="1" inputmode="decimal" placeholder="1750"></div>
+          <div><label for="f-fat">Fat, g</label><input id="f-fat" type="number" min="0" step="0.1" inputmode="decimal"></div>
+          <div><label for="f-sat">Saturated fat, g</label><input id="f-sat" type="number" min="0" step="0.1" inputmode="decimal"></div>
+          <div><label for="f-carbs">Carbohydrates, g</label><input id="f-carbs" type="number" min="0" step="0.1" inputmode="decimal"></div>
+          <div><label for="f-sugars">Sugars, g</label><input id="f-sugars" type="number" min="0" step="0.1" inputmode="decimal"></div>
+          <div><label for="f-fibre">Fibre, g</label><input id="f-fibre" type="number" min="0" step="0.1" inputmode="decimal"></div>
+          <div><label for="f-protein">Protein, g</label><input id="f-protein" type="number" min="0" step="0.1" inputmode="decimal"></div>
+          <div><label for="f-salt">Salt, g</label><input id="f-salt" type="number" min="0" step="0.01" inputmode="decimal"></div>
+          <div><label for="f-fvl">Fruit, vegetables, legumes, % <span class="hint">(nuts and seeds do not count)</span></label><input id="f-fvl" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="0"></div>
+          <div><label for="f-wg">Wholegrain share, % <span class="hint">(from ingredient percentages)</span></label><input id="f-wg" type="number" min="0" max="100" step="0.1" inputmode="decimal"></div>
+          <div><label for="f-intact">Intact fruit, nuts, seeds, %</label><input id="f-intact" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="0"></div>
+          <div><label for="f-added">Added sugars, g <span class="hint">(leave blank if not disclosed)</span></label><input id="f-added" type="number" min="0" step="0.1" inputmode="decimal"></div>
+          <div><label for="f-sweet">Sweetening ingredients <span class="hint">(sugar, syrups, honey, malt extract…)</span></label><input id="f-sweet" type="number" min="0" max="10" step="1" inputmode="numeric" value="0"></div>
+          <div><label for="f-isofibre">Isolated fibre or protein added? <span class="hint">(chicory root, oligofructose, wheat protein, gluten)</span></label>
+            <select id="f-isofibre"><option value="0">Neither</option><option value="fibre">Isolated fibre</option><option value="protein">Isolated protein</option><option value="both">Both</option></select></div>
+          <div><label for="f-flav">Flavourings in the list?</label>
+            <select id="f-flav"><option value="0">No</option><option value="1">Yes</option></select></div>
+          <div><label for="f-gap">Name vs. composition</label>
+            <select id="f-gap">
+              <option value="0">Coherent: name matches ingredients</option>
+              <option value="0.5">Minor gap</option>
+              <option value="1">Noticeable gap</option>
+              <option value="1.5">Major gap (e.g. “naturel” with much added sugar)</option>
+            </select></div>
+          <div><label for="f-proc">Processing</label>
+            <select id="f-proc">
+              <option value="4.5">Rolled / flaked, largely intact</option>
+              <option value="4">Baked wheat biscuit</option>
+              <option value="3">Toasted flakes, or clustered with oil/syrup</option>
+              <option value="2">Puffed / extruded pieces</option>
+            </select></div>
+          <div><label for="f-disc">Origin and traceability disclosure</label>
+            <select id="f-disc">
+              <option value="4">Full percentages, plus origin or certification</option>
+              <option value="3.5">Full ingredient percentages</option>
+              <option value="3">Main percentages, some origin information</option>
+              <option value="2.5">Main ingredient percentages only</option>
+              <option value="2">Single ingredient, no origin</option>
+              <option value="1.5">No percentages, no origin (silence)</option>
+            </select></div>
+          <div><label for="f-source">Label source <span class="hint">(pack, retailer page…)</span></label><input id="f-source" type="text" placeholder="e.g. pack label, Albert Heijn, 27 Dec 2026" autocomplete="off"></div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="primary">Add to the bench</button>
+          <button type="button" class="ghost" id="clear-added">Remove added products</button>
+          <span id="preview" aria-live="polite"></span>
+        </div>
+        <p class="note" id="form-msg" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section aria-labelledby="method-h">
+    <hr class="rule">
+    <h2 id="method-h">Method, stated plainly</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>QualiScore, cereal protocol 0.1</h3>
+        <p style="margin-top:8px">Five dimensions, each scored 0–5 from documented label facts, weighted
+        25 / 30 / 20 / 15 / 10. The same function scores the seeded products and anything you add above,
+        so every point can be traced to an input.</p>
+        <table class="rubric">
+          <tbody>
+            <tr><td>Raw materials · 25</td><td>Wholegrain share band (≥90% → 5; ≥75% → 4.5; ≥60% → 4; ≥45% → 3; ≥30% → 2; ≥10% → 1; below → 0.5), plus 0.5 when intact fruit, nuts and seeds reach 15% alongside at least 60% wholegrain, capped at 4.5 below 90% wholegrain.</td></tr>
+            <tr><td>Composition · 30</td><td>Starts at 5. Deductions: sugar basis (added sugars, plus half the remaining total sugars; if added sugars are not disclosed, total sugars are used and confidence drops), salt, each sweetening ingredient beyond the first, and isolated added fibre or protein (0.5 each).</td></tr>
+            <tr><td>Authenticity · 20</td><td>Coherence between name, declared identity and ingredient list; flavourings deduct. Fortification neither earns nor loses points by itself.</td></tr>
+            <tr><td>Processing · 15</td><td>How far the process preserves the grain: rolled and flaked at the top, puffed and extruded at the bottom. Industrial processing is not penalised as such.</td></tr>
+            <tr><td>Origin &amp; traceability · 10</td><td>Percentages, origin and certification actually communicated. Silence counts as a disadvantage; marketing words earn nothing.</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:12px">Weights and bands are provisional, as in QualiScore 0.1, and open to
+        experimental validation. Composition and authenticity overlap on sweetening and substitution; whether that
+        double weight is deliberate remains an open decision in the original model.</p>
+      </div>
+      <div class="card">
+        <h3>Nutri-Score, updated 2023 algorithm</h3>
+        <p style="margin-top:8px">General-foods table, per 100&nbsp;g. Negative points for energy (0–10),
+        sugars (0–15), saturated fat (0–10) and salt (0–20); positive points for protein (0–7), fibre (0–5)
+        and fruit, vegetables and legumes (0–5, only above 40%). Score = negative − positive.</p>
+        <ul class="tight">
+          <li><strong>Protein rule:</strong> at 11 or more negative points, protein points are not counted.
+          Five of the eleven cereals here trip that rule.</li>
+          <li><strong>Nuts and seeds</strong> no longer earn fruit-and-vegetable points in the general table;
+          in this category no product reaches the 40% threshold, so that component is 0 throughout.</li>
+          <li><strong>Total sugars</strong> are scored regardless of source: sugars from raisins count the same
+          as added sugar. QualiScore separates the two, which is one of the systematic divergences below.</li>
+          <li>Algorithm source: Santé publique France updated algorithm, in force in the Netherlands since
+          1 January 2024, thresholds as tabulated in the
+          <a href="https://www.arisenutrint.eu/tools/nutri-score-calculator/" target="_blank" rel="noopener">Arise Nutrint calculator documentation</a>.
+          Letters here are computed from the label inputs shown, not copied from packs.</li>
+        </ul>
+        <h3 style="margin-top:18px">Sources and confidence</h3>
+        <p>Each evaluation sheet links the source its label values were read from on 27 December 2026: the
+        manufacturer where available, otherwise a retailer or label-transcription page. Where a Dutch retail page
+        was not accessible, a Belgian or British transcription of the same EU recipe is used and confidence is
+        marked down accordingly. Recipes change; the pack in hand is the final source.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>QualiScore cereal test bench, protocol 0.1. Category comparison only: a high QualiScore says a cereal is a
+    well-made example of a breakfast cereal, nothing about how much or how often to eat it. Nutri-Score is a
+    registered mark of Santé publique France; letters computed here from stated inputs under the updated 2023 algorithm.</p>
+  </footer>
+</main>
+
+<script>
+"use strict";
+/* ---------- Nutri-Score, updated 2023 algorithm, general foods ---------- */
+var NS = {
+  energy:[335,670,1005,1340,1675,2010,2345,2680,3015,3350],
+  sugars:[3.4,6.8,10,14,17,20,24,27,31,34,37,41,44,48,51],
+  sat:[1,2,3,4,5,6,7,8,9,10],
+  salt:[0.2,0.4,0.6,0.8,1.0,1.2,1.4,1.6,1.8,2.0,2.2,2.4,2.6,2.8,3.0,3.2,3.4,3.6,3.8,4.0],
+  protein:[2.4,4.8,7.2,9.6,12,14,17],
+  fibre:[3.0,4.1,5.2,6.3,7.4]
+};
+function pts(value, thresholds){
+  var n = 0;
+  for (var i = 0; i < thresholds.length; i++) if (value > thresholds[i]) n++;
+  return n;
+}
+function nutriScore(p){
+  var neg = {
+    energy: pts(p.energy, NS.energy),
+    sugars: pts(p.sugars, NS.sugars),
+    sat: pts(p.sat, NS.sat),
+    salt: pts(p.salt, NS.salt)
+  };
+  var negTotal = neg.energy + neg.sugars + neg.sat + neg.salt;
+  var proteinPts = pts(p.protein, NS.protein);
+  var proteinCounted = negTotal < 11;
+  var fvlPts = p.fvl > 80 ? 5 : (p.fvl > 60 ? 2 : (p.fvl > 40 ? 1 : 0));
+  var pos = {
+    protein: proteinCounted ? proteinPts : 0,
+    proteinRaw: proteinPts,
+    proteinCounted: proteinCounted,
+    fibre: pts(p.fibre, NS.fibre),
+    fvl: fvlPts
+  };
+  var posTotal = pos.protein + pos.fibre + pos.fvl;
+  var score = negTotal - posTotal;
+  var letter = score <= 0 ? "A" : score <= 2 ? "B" : score <= 10 ? "C" : score <= 18 ? "D" : "E";
+  return { neg:neg, negTotal:negTotal, pos:pos, posTotal:posTotal, score:score, letter:letter };
+}
+
+/* ---------- QualiScore, cereal protocol 0.1 ---------- */
+function clamp(x, lo, hi){ return Math.max(lo, Math.min(hi, x)); }
+function rawScore(p){
+  var wg = p.wholegrain;
+  var s = wg >= 90 ? 5 : wg >= 75 ? 4.5 : wg >= 60 ? 4 : wg >= 45 ? 3 : wg >= 30 ? 2 : wg >= 10 ? 1 : 0.5;
+  if (p.intact >= 15 && wg >= 60 && wg < 90) s = Math.min(4.5, s + 0.5);
+  return s;
+}
+function compositionScore(p){
+  var basis, basisNote;
+  if (p.addedSugars === null || p.addedSugars === undefined || p.addedSugars === "") {
+    basis = p.sugars;
+    basisNote = "added sugars not disclosed, so total sugars (" + fmt(p.sugars) + " g) are used as the sugar basis";
+  } else {
+    basis = p.addedSugars + 0.5 * Math.max(0, p.sugars - p.addedSugars);
+    basisNote = "added sugars " + fmt(p.addedSugars) + " g plus half the remaining total sugars";
+  }
+  var sugarDed = Math.min(2.5, basis / 7);
+  var saltDed = Math.min(1, p.salt * 0.8);
+  var sweetDed = Math.min(0.75, 0.25 * Math.max(0, p.sweeteners - 1));
+  var isoDed = (p.isolatedFibre ? 0.5 : 0) + (p.isolatedProtein ? 0.5 : 0);
+  return {
+    score: clamp(5 - sugarDed - saltDed - sweetDed - isoDed, 0, 5),
+    basis: basis, basisNote: basisNote,
+    sugarDed: sugarDed, saltDed: saltDed, sweetDed: sweetDed, isoDed: isoDed
+  };
+}
+function qualiScore(p){
+  var comp = compositionScore(p);
+  var dims = [
+    { key:"raw", name:"Raw materials", weight:25, score:rawScore(p) },
+    { key:"comp", name:"Composition and formulation", weight:30, score:comp.score },
+    { key:"auth", name:"Ingredient authenticity", weight:20,
+      score: clamp(5 - p.identityGap - (p.flavourings ? 0.5 : 0), 0, 5) },
+    { key:"proc", name:"Processing quality", weight:15, score:p.processing },
+    { key:"orig", name:"Origin and traceability", weight:10, score:p.disclosure }
+  ];
+  var total = 0;
+  dims.forEach(function(d){ d.points = d.weight * d.score / 5; total += d.points; });
+  return { total: total, dims: dims, comp: comp };
+}
+
+/* ---------- Seeded products: label values per 100 g, read 27 Dec 2026 ---------- */
+var PRODUCTS = [
+ { id:"ah-noten-zaden", name:"Volkoren muesli noten & zaden", brand:"Albert Heijn", short:"AH muesli noten & zaden",
+   energy:1720, energyNote:"derived from 411 kcal", fat:15, sat:1.9, carbs:50, sugars:1.4, fibre:10, protein:14, salt:0, fvl:0,
+   wholegrain:80, intact:20, addedSugars:0, sweeteners:0, isolatedFibre:false, flavourings:false,
+   identityGap:0, processing:4.5, disclosure:4, confidence:"Medium",
+   ingredients:"62% wholegrain oat flake, 18% wholegrain wheat flake, 4% sunflower seed, 4% almond, 3% cashew, 3% hazelnut (Rainforest Alliance certified), 3% linseed, 3% pumpkin seed. Added sugars 0.00 g, added salt 0.00 g per 100 g.",
+   note:"Eight ingredients, every one whole or intact, nothing added. QualiScore's ceiling in this set is set by disclosure, not formulation: percentages are full, but grain origin is not stated.",
+   sourceLabel:"Ingredientenlijst.nl, label seen 25 Dec 2026; saturated fat and fibre from Open Food Facts transcription of the same barcode",
+   sourceUrl:"https://ingredientenlijst.nl/en/product/12396/ah-volkoren-muesli-noten-zaden",
+   source2Url:"https://world.openfoodfacts.org/product/8718907648813/volkoren-muesli-noten-amp-zaden-albert-heijn" },
+ { id:"ah-bio-noten", name:"Volkoren muesli noten", brand:"AH Biologisch", short:"AH Bio muesli noten",
+   energy:1603, fat:10, sat:1.6, carbs:55, sugars:9.2, fibre:9.6, protein:13, salt:0.03, fvl:11.4,
+   wholegrain:72, intact:27.4, addedSugars:0, sweeteners:0, isolatedFibre:false, flavourings:false,
+   identityGap:0, processing:4.5, disclosure:4, confidence:"Low",
+   ingredients:"32% wholegrain wheat flake*, 30% wholegrain oat flake*, raisins* (9.5% raisin, sunflower oil), 10% wholegrain barley flake*, 6% cashew*, 5% sunflower seed*, dried date* (1.9% date, rice flour), 2% pumpkin seed*, 2% almond*, 1% hazelnut*. *Organic.",
+   note:"The clearest sugar divergence in the set: 9.2 g total sugars earn Nutri-Score negative points, but none of it is added sugar; it arrives inside raisins and dates. QualiScore counts only half of that intrinsic share in composition.",
+   sourceLabel:"Open Food Facts transcription of the pack label (undated)",
+   sourceUrl:"https://world.openfoodfacts.org/product/8718907299411/" },
+ { id:"brinta", name:"Volkoren graanontbijt", brand:"Brinta", short:"Brinta Volkoren",
+   energy:1457, fat:2.1, sat:0.3, carbs:61, sugars:5.6, fibre:11, protein:15, salt:0.01, fvl:0,
+   wholegrain:100, intact:0, addedSugars:null, sweeteners:0, isolatedFibre:false, flavourings:false,
+   identityGap:0, processing:4.5, disclosure:2, confidence:"Low",
+   ingredients:"Wholegrain wheat flour. One ingredient.",
+   note:"A single-ingredient product: composition and authenticity are as coherent as the category gets. What holds QualiScore back is silence: no grain origin, no variety, no process information beyond the name. Nutri-Score, which reads only nutrients, ranks it first.",
+   sourceLabel:"Open Food Facts NL transcription of the pack label (undated)",
+   sourceUrl:"https://nl.openfoodfacts.org/product/0745420124874/volkoren-graanontbijt-brinta" },
+ { id:"weetabix", name:"Original", brand:"Weetabix", short:"Weetabix Original",
+   energy:1531, fat:2.0, sat:0.6, carbs:69, sugars:4.2, fibre:10, protein:12, salt:0.28, fvl:0,
+   wholegrain:95, intact:0, addedSugars:null, sweeteners:2, isolatedFibre:false, flavourings:false,
+   identityGap:0.5, processing:4, disclosure:3, confidence:"High",
+   ingredients:"Wholegrain wheat (95%), malted barley extract, sugar, salt, niacin, iron, riboflavin, thiamin, folic acid.",
+   note:"95% wholegrain wheat carries both scores. QualiScore deducts for the sugar and malt extract in the remaining 5% and for added sugars not being disclosed as a separate figure; fortification itself earns and loses nothing.",
+   sourceLabel:"Manufacturer product page, Weetabix UK",
+   sourceUrl:"https://weetabix.co.uk/our-products/weetabix/weetabix/" },
+ { id:"holie-protein-speculaas", name:"Crunchy Muesli Protein Speculaas", brand:"Holie's", short:"Holie's Protein Speculaas",
+   energy:1823, fat:17, sat:2.1, carbs:38, sugars:2.4, fibre:20, protein:22, salt:0.02, fvl:0,
+   wholegrain:45, intact:6, addedSugars:0, sweeteners:0, isolatedFibre:true, isolatedProtein:true, flavourings:false,
+   identityGap:0.5, processing:3, disclosure:3.5, confidence:"Low",
+   ingredients:"Wholegrain oat flakes 45%, chicory root fibre 18%, wheat protein 15%, sunflower oil 9%, almonds 6%, wheat gluten 3%, rice flour 2%, speculaas spices 2%, antioxidant (tocopherol-rich extract). Added sugars 0 g.",
+   note:"The largest rank divergence in the set. Nutri-Score reads 20 g fibre, 22 g protein, 2.4 g sugars and almost no salt, and returns an A near the top of the bench. QualiScore reads the same label as a formulation: over a third of the product is isolated chicory fibre, wheat protein and gluten, and wholegrain oat is 45%. Neither reading is an error; they answer different questions.",
+   sourceLabel:"Open Food Facts transcription of the pack label (undated)",
+   sourceUrl:"https://world.openfoodfacts.org/product/8721161523321/crunchy-muesli-protein-speculaas-holie-s" },
+ { id:"ah-krokante-naturel", name:"Krokante muesli naturel", brand:"Albert Heijn", short:"AH krokante naturel",
+   energy:1750, fat:10, sat:1.6, carbs:68, sugars:18, fibre:7, protein:9.9, salt:0.01, fvl:0,
+   wholegrain:74, intact:0, addedSugars:14, sweeteners:4, isolatedFibre:false, flavourings:false,
+   identityGap:1.5, processing:3, disclosure:3.5, confidence:"Low",
+   ingredients:"49% wholegrain oat flake, 25% wholegrain wheat flake, sugar, sunflower oil, cottonseed oil, glucose syrup, dried fruit (raisin, grated coconut), wheat flour, honey, sunflower seed, caramelised sugar, antioxidant (tocopherol-rich extract E306).",
+   note:"“Naturel” on the front, roughly 14 g added sugars per 100 g inside, delivered by four sweetening ingredients. That name-to-composition gap is an authenticity deduction Nutri-Score cannot see; Nutri-Score instead sees 18 g total sugars and drops the protein points under its 11-point rule.",
+   sourceLabel:"Open Food Facts transcription of the pack label (undated)",
+   sourceUrl:"https://world.openfoodfacts.org/product/8718906834057/" },
+ { id:"quaker-cruesli", name:"Cruesli Naturel", brand:"Quaker", short:"Quaker Cruesli Naturel",
+   energy:1701, fat:17, sat:1.7, carbs:44, sugars:3.7, fibre:26, protein:7.3, salt:0.12, fvl:0,
+   wholegrain:54, intact:0, addedSugars:0, sweeteners:0, isolatedFibre:true, flavourings:true,
+   identityGap:1, processing:3, disclosure:2.5, confidence:"Medium",
+   ingredients:"Wholegrain oat flakes (38%), chicory root fibre, wholegrain wheat flakes (16%), sunflower oil, oat flour (4.1%), rice flour, wheat flour, natural flavourings (wheat), salt. No added sugars, no sweeteners, per pack claim.",
+   note:"Nutri-Score rewards 26 g fibre and 3.7 g sugars with an A; QualiScore asks where the fibre comes from. The second ingredient is isolated chicory root fibre, wholegrain is 54%, and natural flavourings do the work the name “naturel” implies the ingredients do.",
+   sourceLabel:"Delhaize BE retailer label transcription (PepsiCo Nederland product)",
+   sourceUrl:"https://www.delhaize.be/fr/shop/Epicerie-sucree/Petit-dejeuner/Cereales/Crunchy-Muesli/Cereales-Nature/p/S2025042500854440000" },
+ { id:"nestle-fitness", name:"Fitness Original", brand:"Nestlé", short:"Nestlé Fitness",
+   energy:1557, fat:1.8, sat:0.6, carbs:74.8, sugars:10.8, fibre:7.6, protein:9.4, salt:0.9, fvl:0,
+   wholegrain:58, intact:0, addedSugars:null, sweeteners:5, isolatedFibre:false, flavourings:false,
+   identityGap:1.5, processing:3, disclosure:2.5, confidence:"Medium",
+   ingredients:"Wholegrain wheat 50.9%, rice 37.3%, sugar, wholegrain oat flakes 7.1%, invert sugar syrup, barley malt extract, calcium carbonate, salt, glucose syrup, molasses, emulsifier (mono- and diglycerides), antioxidant (tocopherol-rich extract), iron, vitamins B3, B5, B6, B2, B9.",
+   note:"Five sweetening ingredients and 0.9 g salt sit behind a name that promises fitness. Nutri-Score reaches exactly 11 negative points, so its 9.4 g protein earns nothing; QualiScore's deductions come from the syrups, the salt and the identity gap instead.",
+   sourceLabel:"Delhaize BE retailer label transcription",
+   sourceUrl:"https://www.delhaize.be/fr/shop/Epicerie-sucree/Petit-dejeuner/Cereales/Cereales-classiques/Cereales-Nature/p/S2023040500693750000" },
+ { id:"special-k", name:"Special K Original", brand:"Kellogg's", short:"Kellogg's Special K",
+   energy:1660, fat:1.3, sat:0.3, carbs:84, sugars:15, fibre:6, protein:8, salt:0.84, fvl:0,
+   wholegrain:37, intact:0, addedSugars:null, sweeteners:3, isolatedFibre:false, flavourings:false,
+   identityGap:1, processing:3, disclosure:2.5, confidence:"Medium",
+   ingredients:"Rice (47%), wholegrain wheat (37%), sugar, barley (5%), malted barley flour, salt, barley malt extract, niacin, iron, riboflavin, thiamin, vitamin B6, folic acid, vitamin D, vitamin B12.",
+   note:"Refined rice is the first ingredient and wholegrain stops at 37%; 15 g sugars and 0.84 g salt follow. Both systems place it low, for different stated reasons: Nutri-Score through sugar and salt points plus the protein rule, QualiScore through raw materials and composition.",
+   sourceLabel:"Solucious BE technical sheet, Dutch label data (GS1)",
+   sourceUrl:"https://www.solucious.be/tech-fiche/71947/pdf?_locale=nl" },
+ { id:"corn-flakes", name:"Corn Flakes", brand:"Kellogg's", short:"Kellogg's Corn Flakes",
+   energy:1604, fat:0.9, sat:0.2, carbs:84, sugars:8, fibre:3, protein:7, salt:1.1, fvl:0,
+   wholegrain:0, intact:0, addedSugars:null, sweeteners:2, isolatedFibre:false, flavourings:false,
+   identityGap:0.5, processing:3, disclosure:1.5, confidence:"Medium",
+   ingredients:"Maize, barley malt extract, sugar, salt, niacin, iron, vitamin B6, riboflavin, thiamin, folic acid, vitamin D, vitamin B12. No ingredient percentages disclosed.",
+   note:"The only D in the set, and the reason is salt: 1.1 g earns 5 negative points, fibre at exactly 3.0 g earns none, and the protein rule removes the rest. QualiScore ranks it above Coco Pops because the ingredient list is short and coherent, while still scoring raw materials near zero: the maize is not wholegrain and no proportions are disclosed.",
+   sourceLabel:"ASDA retailer label transcription, EU recipe",
+   sourceUrl:"https://www.asda.com/groceries/product/cornflakes-honey-nut/kellogg-s-corn-flakes-breakfast-cereal-1kg/2971818" },
+ { id:"coco-pops", name:"Coco Pops", brand:"Kellogg's", short:"Kellogg's Coco Pops",
+   energy:1636, fat:1.9, sat:0.9, carbs:84, sugars:17, fibre:3.8, protein:6.3, salt:0.65, fvl:0,
+   wholegrain:0, intact:0, addedSugars:null, sweeteners:3, isolatedFibre:false, flavourings:true,
+   identityGap:1.5, processing:2, disclosure:1.5, confidence:"Medium",
+   ingredients:"Corn flour, rice flour, sugar, glucose syrup, fat-reduced cocoa powder (4.5%), wheat gluten, cocoa mass, barley malt extract, salt, flavourings, niacin, iron, vitamin B6, riboflavin, thiamin, folic acid, vitamin D, vitamin B12.",
+   note:"Nutri-Score places it above Corn Flakes (C against D) on lower salt and slightly more fibre, despite 17 g sugars. QualiScore reverses that order: no wholegrain, puffed refined flours, 4.5% cocoa carrying a chocolate identity with flavourings, and no origin disclosure.",
+   sourceLabel:"Tesco retailer label transcription, EU recipe",
+   sourceUrl:"https://www.tesco.com/shop/en-GB/products/330747054" }
+];
+
+var added = [];
+var sortMode = "qs";
+var openIds = {};
+
+function fmt(x){
+  if (x === null || x === undefined || x === "") return "not disclosed";
+  var n = Number(x);
+  return (Math.round(n * 100) / 100).toString().replace(".", ".");
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function scored(){
+  var all = PRODUCTS.concat(added).map(function(p){
+    var q = qualiScore(p), n = nutriScore(p);
+    return { p:p, qs:q, ns:n };
+  });
+  function ranks(key, desc){
+    var sorted = all.slice().sort(function(a,b){ return desc ? b[key]-a[key] : a[key]-b[key]; });
+    var r = {}, lastVal = null, lastRank = 0;
+    sorted.forEach(function(item, i){
+      var v = item[key];
+      if (lastVal === null || Math.abs(v - lastVal) > 1e-9) { lastRank = i + 1; lastVal = v; }
+      r[item.p.id] = lastRank;
+    });
+    return r;
+  }
+  all.forEach(function(x){ x.qsVal = Math.round(x.qs.total * 10) / 10; x.nsVal = x.ns.score; });
+  var qr = ranks("qsVal", true), nr = ranks("nsVal", false);
+  all.forEach(function(x){
+    x.qsRank = qr[x.p.id]; x.nsRank = nr[x.p.id];
+    x.gap = x.nsRank - x.qsRank;
+  });
+  return all;
+}
+function dimDriver(p, q, key){
+  var c = q.comp;
+  switch(key){
+    case "raw":
+      return fmt(p.wholegrain) + "% wholegrain" +
+        (p.intact >= 15 ? ", " + fmt(p.intact) + "% intact fruit, nuts and seeds" : "") +
+        (p.wholegrain < 10 ? "; the grain base is refined" : "") + ".";
+    case "comp": {
+      var parts = ["Sugar basis " + fmt(Math.round(c.basis*10)/10) + " g (" + c.basisNote + "), −" + fmt(Math.round(c.sugarDed*100)/100)];
+      if (c.saltDed > 0.01) parts.push("salt " + fmt(p.salt) + " g, −" + fmt(Math.round(c.saltDed*100)/100));
+      if (c.sweetDed > 0) parts.push(p.sweeteners + " sweetening ingredients, −" + fmt(c.sweetDed));
+      if (c.isoDed > 0) parts.push("isolated added fibre/protein, −" + fmt(c.isoDed));
+      return parts.join("; ") + ".";
+    }
+    case "auth":
+      return (p.identityGap === 0 ? "Name and ingredient list cohere" :
+        p.identityGap <= 0.5 ? "Minor gap between name and composition (−" + fmt(p.identityGap) + ")" :
+        p.identityGap <= 1 ? "Noticeable gap between name and composition (−" + fmt(p.identityGap) + ")" :
+        "Major gap between name and composition (−" + fmt(p.identityGap) + ")") +
+        (p.flavourings ? "; flavourings present (−0.5)" : "; no flavourings") + ".";
+    case "proc":
+      return p.processing >= 4.5 ? "Rolled or flaked, grain largely intact." :
+        p.processing >= 4 ? "Baked biscuit form, grain largely intact." :
+        p.processing >= 3 ? "Toasted flakes or oil/syrup-clustered pieces." :
+        "Puffed or extruded refined pieces.";
+    case "orig":
+      return p.disclosure >= 4 ? "Full percentages with origin or certification communicated." :
+        p.disclosure >= 3.5 ? "Full ingredient percentages; origin not stated." :
+        p.disclosure >= 3 ? "Main percentages and some origin information." :
+        p.disclosure >= 2.5 ? "Main ingredient percentages only; origin silent." :
+        p.disclosure >= 2 ? "Composition is transparent, origin silent." :
+        "No percentages and no origin: silence counts against the producer.";
+  }
+  return "";
+}
+function divergenceDrivers(x){
+  var p = x.p, n = x.ns, q = x.qs, out = [];
+  var negParts = [
+    ["energy " + fmt(p.energy) + " kJ", n.neg.energy],
+    ["sugars " + fmt(p.sugars) + " g", n.neg.sugars],
+    ["saturated fat " + fmt(p.sat) + " g", n.neg.sat],
+    ["salt " + fmt(p.salt) + " g", n.neg.salt]
+  ].filter(function(a){ return a[1] > 0; })
+   .sort(function(a,b){ return b[1]-a[1]; })
+   .map(function(a){ return a[0] + " (+" + a[1] + ")"; });
+  out.push("<strong>Nutri-Score " + n.letter + " (" + n.score + " points):</strong> negative " + n.negTotal +
+    (negParts.length ? " from " + negParts.join(", ") : "") +
+    "; positive " + n.posTotal + " from fibre " + fmt(p.fibre) + " g (+" + n.pos.fibre + ")" +
+    (n.pos.proteinCounted
+      ? ", protein " + fmt(p.protein) + " g (+" + n.pos.protein + ")"
+      : ", protein " + fmt(p.protein) + " g excluded by the 11-point rule (would have been +" + n.pos.proteinRaw + ")") +
+    (n.pos.fvl ? ", fruit/vegetables/legumes +" + n.pos.fvl : "") + ".");
+  var dims = q.dims.slice().sort(function(a,b){ return a.score - b.score; });
+  var weakest = dims[0], strongest = dims[dims.length-1];
+  out.push("<strong>QualiScore " + fmt(Math.round(q.total*10)/10) + "/100:</strong> strongest dimension " +
+    strongest.name.toLowerCase() + " (" + fmt(strongest.score) + "/5), weakest " +
+    weakest.name.toLowerCase() + " (" + fmt(weakest.score) + "/5). " +
+    dimDriver(p, q, weakest.key));
+  if (x.gap >= 2) out.push("<strong>Gap +" + x.gap + ":</strong> QualiScore ranks it " + x.gap +
+    " places higher. The inputs Nutri-Score cannot see, or counts differently, are listed in the dimensions above.");
+  else if (x.gap <= -2) out.push("<strong>Gap " + x.gap + ":</strong> Nutri-Score ranks it " + Math.abs(x.gap) +
+    " places higher. Its nutrient inputs score better than its formulation, authenticity or disclosure do.");
+  else out.push("<strong>Gap " + (x.gap > 0 ? "+" : "") + x.gap + ":</strong> the two systems broadly agree on this product's place, even where their reasons differ.");
+  if (p.note) out.push(esc(p.note));
+  return out;
+}
+function detailHtml(x){
+  var p = x.p, n = x.ns, q = x.qs;
+  var rows = [
+    ["Energy", fmt(p.energy) + " kJ" + (p.energyNote ? " (" + p.energyNote + ")" : "")],
+    ["Fat", fmt(p.fat) + " g"], ["of which saturated", fmt(p.sat) + " g"],
+    ["Carbohydrates", fmt(p.carbs) + " g"], ["of which sugars", fmt(p.sugars) + " g"],
+    ["Added sugars", p.addedSugars === null ? "not disclosed" : fmt(p.addedSugars) + " g"],
+    ["Fibre", fmt(p.fibre) + " g"], ["Protein", fmt(p.protein) + " g"], ["Salt", fmt(p.salt) + " g"],
+    ["Fruit, vegetables, legumes", fmt(p.fvl) + "%"],
+    ["Wholegrain share", fmt(p.wholegrain) + "%"],
+    ["Intact fruit, nuts, seeds", fmt(p.intact) + "%"]
+  ].map(function(r){ return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("");
+  var dims = q.dims.map(function(d){
+    return '<div class="dim"><div class="dim-head"><span>' + d.name + ' · weight ' + d.weight + '</span>' +
+      '<span class="pts">' + fmt(Math.round(d.points*10)/10) + " / " + d.weight + " pts (" + fmt(Math.round(d.score*100)/100) + "/5)</span></div>" +
+      '<div class="bar"><i style="width:' + (d.score/5*100) + '%"></i></div>' +
+      "<p>" + esc(dimDriver(p, q, d.key)) + "</p></div>";
+  }).join("");
+  var drivers = divergenceDrivers(x).map(function(d){ return "<li>" + d + "</li>"; }).join("");
+  var src = p.sourceUrl
+    ? 'Label source: <a href="' + p.sourceUrl + '" target="_blank" rel="noopener">' + esc(p.sourceLabel) + "</a>" +
+      (p.source2Url ? ' · <a href="' + p.source2Url + '" target="_blank" rel="noopener">second transcription</a>' : "") +
+      ". Read 27 December 2026."
+    : "Label source: " + esc(p.sourceLabel || "entered by hand") + ".";
+  return '<div class="detail"><div class="detail-grid">' +
+    "<div><h4>Label inputs, per 100 g</h4><dl class=\"kv\">" + rows + "</dl>" +
+    (p.ingredients ? '<p class="ingredients"><strong>Ingredients:</strong> ' + esc(p.ingredients) + "</p>" : "") +
+    '<p class="src">' + src + " Data Confidence: <strong>" + esc(p.confidence) + "</strong> (separate from both scores).</p></div>" +
+    "<div><h4>QualiScore dimensions</h4>" + dims + "</div>" +
+    '</div><h4 style="margin-top:18px">What drives each ranking</h4><ul class="drivers">' + drivers + "</ul></div>";
+}
+function render(){
+  var all = scored();
+  var sorted = all.slice().sort(function(a,b){
+    if (sortMode === "qs") return a.qsRank - b.qsRank || b.qsVal - a.qsVal;
+    if (sortMode === "nutri") return a.nsRank - b.nsRank || a.nsVal - b.nsVal;
+    return Math.abs(b.gap) - Math.abs(a.gap) || a.qsRank - b.qsRank;
+  });
+  var html = "";
+  sorted.forEach(function(x){
+    var p = x.p, open = !!openIds[p.id];
+    var gapCls = x.gap > 0 ? "up" : x.gap < 0 ? "down" : "flat";
+    var gapTxt = (x.gap > 0 ? "+" : "") + x.gap;
+    html += "<tr>" +
+      '<td class="pcell"><span class="pname">' + esc(p.brand) + " " + esc(p.name) + "</span>" +
+        (p.userAdded ? '<span class="added-tag">added</span>' : "") +
+        '<div class="pbrand">' + fmt(p.wholegrain) + "% wholegrain · sugars " + fmt(p.sugars) + " g · fibre " + fmt(p.fibre) + " g · salt " + fmt(p.salt) + " g</div></td>" +
+      '<td class="num" data-l="QualiScore /100"><span class="qscore">' + fmt(x.qsVal) + "</span></td>" +
+      '<td class="num" data-l="QS rank"><span class="rank">#' + x.qsRank + "</span></td>" +
+      '<td data-l="Nutri-Score"><span class="letter ' + x.ns.letter + '" style="background:var(--n' + x.ns.letter + ')">' + x.ns.letter + '</span><span class="npts">' + x.ns.score + " pts</span></td>" +
+      '<td class="num" data-l="Nutri rank"><span class="rank">#' + x.nsRank + "</span></td>" +
+      '<td class="num" data-l="Rank gap"><span class="delta ' + gapCls + '">' + gapTxt + "</span></td>" +
+      '<td data-l="Data confidence"><span class="conf">' + esc(p.confidence) + "</span></td>" +
+      '<td><button class="toggle" data-toggle="' + p.id + '" aria-expanded="' + open + '">' + (open ? "Close sheet" : "Evaluation sheet") + "</button></td>" +
+      "</tr>";
+    if (open) html += '<tr class="detail-row"><td colspan="8">' + detailHtml(x) + "</td></tr>";
+  });
+  document.getElementById("rankbody").innerHTML = html;
+  renderBump(all);
+  renderFindings(all);
+}
+function renderFindings(all){
+  var byId = {};
+  all.forEach(function(x){ byId[x.p.id] = x; });
+  var cruesli = byId["holie-protein-speculaas"], corn = byId["corn-flakes"], coco = byId["coco-pops"], bio = byId["ah-bio-noten"];
+  var proteinRule = all.filter(function(x){ return !x.ns.pos.proteinCounted; }).length;
+  var cards = [];
+  if (cruesli) cards.push({
+    big:"An A built on isolated fibre and protein",
+    txt:"Holie's Crunchy Muesli Protein Speculaas is Nutri-Score " + cruesli.ns.letter + " (" + cruesli.ns.score + " points, rank #" + cruesli.nsRank +
+      ") but QualiScore ranks it #" + cruesli.qsRank + " of " + all.length +
+      ": 20 g fibre and 22 g protein earn 12 positive points, but 18% is chicory root fibre and 18% is wheat protein and gluten, against 45% wholegrain oat. Same label, different question."
+  });
+  if (corn && coco) cards.push({
+    big:"Salt flips Corn Flakes below Coco Pops",
+    txt:"Nutri-Score gives Coco Pops " + coco.ns.letter + " (" + coco.ns.score + " pts) and Corn Flakes " + corn.ns.letter +
+      " (" + corn.ns.score + " pts): 1.1 g salt and fibre at exactly 3.0 g cost Corn Flakes more than 17 g sugars cost Coco Pops. " +
+      "QualiScore reverses the pair, " + fmt(corn.qsVal) + " against " + fmt(coco.qsVal) + ", on ingredient coherence and processing."
+  });
+  if (bio) cards.push({
+    big:"Raisin sugar is not added sugar",
+    txt:"AH Biologisch muesli noten carries 9.2 g total sugars and 0 g added sugars. Nutri-Score scores the 9.2 g; " +
+      "QualiScore's composition basis counts half the intrinsic share. Across the bench, " + proteinRule + " of " + all.length +
+      " cereals also lose all protein points to Nutri-Score's 11-negative-point rule, whatever their protein content."
+  });
+  document.getElementById("findings").innerHTML = cards.map(function(c){
+    return '<div class="finding"><div class="big">' + esc(c.big) + "</div><p>" + esc(c.txt) + "</p></div>";
+  }).join("");
+}
+function renderBump(all){
+  var sorted = all.slice().sort(function(a,b){ return a.qsRank - b.qsRank || b.qsVal - a.qsVal; });
+  var byNutri = all.slice().sort(function(a,b){ return a.nsRank - b.nsRank || a.qsRank - b.qsRank; });
+  var nutriPos = {};
+  byNutri.forEach(function(x, i){ nutriPos[x.p.id] = i + 1; });
+  var n = sorted.length, rowH = 34, top = 34, H = top + n * rowH + 14, W = 920;
+  var xL = 350, xR = 575;
+  function y(pos){ return top + (pos - 0.5) * rowH; }
+  var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Bump chart comparing QualiScore rank and Nutri-Score rank for each cereal">';
+  s += '<text x="' + xL + '" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">QualiScore rank</text>';
+  s += '<text x="' + xR + '" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Nutri-Score rank</text>';
+  sorted.forEach(function(x, i){
+    var p = x.p, y1 = y(i + 1), y2 = y(nutriPos[p.id]);
+    var label = p.short || ((p.brand ? p.brand + " " : "") + p.name);
+    var col = x.gap >= 2 ? "var(--good)" : x.gap <= -2 ? "var(--bad)" : "var(--muted)";
+    var wdt = Math.abs(x.gap) >= 2 ? 3 : 1.6;
+    s += '<path d="M' + xL + " " + y1 + " C " + (xL+90) + " " + y1 + ", " + (xR-90) + " " + y2 + ", " + xR + " " + y2 +
+      '" fill="none" stroke="' + col + '" stroke-width="' + wdt + '" opacity="0.85"/>';
+    s += '<circle cx="' + xL + '" cy="' + y1 + '" r="4" fill="' + col + '"/>';
+    s += '<circle cx="' + xR + '" cy="' + y2 + '" r="4" fill="' + col + '"/>';
+    s += '<text x="' + (xL-12) + '" y="' + (y1+4) + '" text-anchor="end" font-size="13" fill="currentColor">' +
+      "#" + x.qsRank + "  " + esc(label) + " · " + fmt(x.qsVal) + "</text>";
+    s += '<text x="' + (xR+12) + '" y="' + (y2+4) + '" font-size="13" fill="currentColor">' +
+      "#" + x.nsRank + "  " + x.ns.letter + " (" + x.ns.score + " pts) · " + esc(label) + "</text>";
+  });
+  s += "</svg>";
+  document.getElementById("bump").innerHTML = s;
+}
+
+/* ---------- interactions ---------- */
+document.querySelectorAll(".sortbtn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    sortMode = btn.getAttribute("data-sort");
+    document.querySelectorAll(".sortbtn").forEach(function(b){
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    render();
+  });
+});
+document.getElementById("rankbody").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-toggle]");
+  if (!btn) return;
+  var id = btn.getAttribute("data-toggle");
+  openIds[id] = !openIds[id];
+  render();
+});
+
+function num(id){
+  var v = document.getElementById(id).value;
+  return v === "" ? null : Number(v);
+}
+function formProduct(){
+  var name = document.getElementById("f-name").value.trim();
+  var p = {
+    id: "user-" + Date.now(),
+    name: name || "Unnamed cereal", brand: "",
+    energy: num("f-energy"), fat: num("f-fat"), sat: num("f-sat"), carbs: num("f-carbs"),
+    sugars: num("f-sugars"), fibre: num("f-fibre"), protein: num("f-protein"), salt: num("f-salt"),
+    fvl: num("f-fvl") || 0, wholegrain: num("f-wg"), intact: num("f-intact") || 0,
+    addedSugars: num("f-added"), sweeteners: num("f-sweet") || 0,
+    isolatedFibre: ["fibre","both"].indexOf(document.getElementById("f-isofibre").value) >= 0,
+    isolatedProtein: ["protein","both"].indexOf(document.getElementById("f-isofibre").value) >= 0,
+    flavourings: document.getElementById("f-flav").value === "1",
+    identityGap: Number(document.getElementById("f-gap").value),
+    processing: Number(document.getElementById("f-proc").value),
+    disclosure: Number(document.getElementById("f-disc").value),
+    confidence: document.getElementById("f-source").value.trim() ? "Medium" : "Low",
+    ingredients: "", note: "",
+    sourceLabel: document.getElementById("f-source").value.trim() || "entered by hand, no source stated",
+    sourceUrl: "", userAdded: true
+  };
+  var required = ["energy","fat","sat","carbs","sugars","fibre","protein","salt","wholegrain"];
+  var missing = required.filter(function(k){ return p[k] === null || isNaN(p[k]) || p[k] < 0; });
+  return { p:p, missing:missing, hasName: !!name };
+}
+function updatePreview(){
+  var r = formProduct(), el = document.getElementById("preview");
+  if (r.missing.length) {
+    el.innerHTML = '<span class="note">Fill in energy, fat, saturated fat, carbohydrates, sugars, fibre, protein, salt and wholegrain share to see both scores.</span>';
+    return;
+  }
+  var q = qualiScore(r.p), n = nutriScore(r.p);
+  var all = scored();
+  var qsRank = 1 + all.filter(function(x){ return x.qsVal > Math.round(q.total*10)/10; }).length;
+  var nsRank = 1 + all.filter(function(x){ return x.nsVal < n.score; }).length;
+  el.innerHTML = 'Preview: QualiScore <span class="qscore">' + fmt(Math.round(q.total*10)/10) + "</span>/100 (rank #" + qsRank +
+    " of " + (all.length+1) + ') · Nutri-Score <span class="letter ' + n.letter + '" style="background:var(--n' + n.letter + ')">' +
+    n.letter + "</span> " + n.score + " pts (rank #" + nsRank + " of " + (all.length+1) + ")";
+}
+document.getElementById("addform").addEventListener("input", updatePreview);
+document.getElementById("addform").addEventListener("change", updatePreview);
+document.getElementById("addform").addEventListener("submit", function(e){
+  e.preventDefault();
+  var r = formProduct(), msg = document.getElementById("form-msg");
+  if (!r.hasName) { msg.textContent = "Give the product a name first."; return; }
+  if (r.missing.length) { msg.textContent = "Missing or invalid: " + r.missing.join(", ") + ". All values are per 100 g."; return; }
+  added.push(r.p);
+  openIds[r.p.id] = true;
+  sortMode = "qs";
+  document.querySelectorAll(".sortbtn").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-sort") === "qs" ? "true" : "false");
+  });
+  render();
+  updatePreview();
+  msg.textContent = r.p.name + " added to the bench above, with its evaluation sheet open. It stays for this session only.";
+  document.getElementById("rank-h").scrollIntoView({ behavior:"smooth", block:"start" });
+});
+document.getElementById("clear-added").addEventListener("click", function(){
+  added = [];
+  render(); updatePreview();
+  document.getElementById("form-msg").textContent = "Added products removed; the original eleven remain.";
+});
+
+render();
+updatePreview();
+</script>
+</body>
+</html>

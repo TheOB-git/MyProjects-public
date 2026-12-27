@@ -36,7 +36,9 @@ to help realise them are welcome.
   compares products within their category instead of labelling foods as
   good or bad. Methodological prototype 0.1, first category dark
   chocolate: five weighted dimensions, transparency as part of quality,
-  no sensory evaluation.
+  no sensory evaluation. Includes an interactive test bench scoring eleven
+  Dutch breakfast cereals under QualiScore and the updated 2023 Nutri-Score
+  algorithm, with ranking divergences explained by label input.
 
 - [`health-takeout-cleaner/`](health-takeout-cleaner/): *Health Takeout
   Cleaner*, a local tool that turns a Google Takeout (Fit / Google Health)

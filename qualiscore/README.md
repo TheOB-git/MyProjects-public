@@ -3,7 +3,7 @@
 *A food quality score that compares products within their category, instead
 of labelling foods as good or bad.*
 
-Methodological prototype 0.1. First category: dark chocolate.
+Methodological prototype 0.1. First category: dark chocolate. First test on real products: Dutch breakfast cereals, December 2026.
 
 ## The problem with the current point of view
 
@@ -201,6 +201,27 @@ representation of that work.
 | Composition/authenticity overlap | Open |
 | Final weights | To validate |
 | First test on real products | Next step |
+
+## First test: Dutch breakfast cereals
+
+[`cereals.html`](cereals.html) is an interactive test bench scoring eleven
+breakfast cereals sold in Dutch supermarkets per 100 g, side by side under
+the five QualiScore dimensions (raw materials 25, composition 30,
+authenticity 20, processing 15, origin and traceability 10; producer silence
+counts against the product; Data Confidence kept separate) and under the
+updated 2023 Nutri-Score algorithm in force in the Netherlands since
+1 January 2024. Each product shows both scores, its rank under each system,
+the sourced label inputs read on 27 December 2026, and the specific inputs
+driving any divergence between the two rankings. A new product can be scored
+live from its label values. The page presents scores and ranking drivers
+only, without health claims or dietary advice.
+
+Three divergences stand out: isolated fibre and protein can lift a product
+under Nutri-Score without lifting its intrinsic quality; salt can flip plain
+Corn Flakes below Coco Pops; and sugar from raisins is treated differently
+from added sugar. Proposals, corrections to the label data and criticism of
+the weights are welcome through an
+[issue](https://github.com/TheOB-git/MyProjects-public/issues).
 
 ## Why this is public, and an invitation
 
