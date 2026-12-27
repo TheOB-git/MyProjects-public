@@ -52,8 +52,10 @@ found and which were not. Unknown folders stay in the inventory.
 
 ## Quick start
 
-Requirements: Python 3, standard library only, no extra packages. Large
-files are read in streaming, so it runs on low-memory PCs too.
+Requirements: Python 3, standard library only, no extra packages. Large CSV
+files are read in streaming. Fitbit JSON arrays are loaded first, then each
+record is released as it is processed; unusually large exports may still
+need more memory.
 
 Windows: put `riordina_salute.py` and `AVVIA-Riordino-Salute.bat` in a
 folder, double-click the BAT, drag the Takeout ZIP (or the extracted

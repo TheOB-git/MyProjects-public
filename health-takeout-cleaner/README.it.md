@@ -54,8 +54,9 @@ trovato e quali no. Le cartelle sconosciute restano nell'inventario.
 ## Uso rapido
 
 Requisiti: Python 3, solo libreria standard, nessuna libreria aggiuntiva.
-I file grandi sono letti in streaming, quindi gira anche su PC con poca
-memoria.
+I CSV grandi sono letti in streaming. Gli array JSON Fitbit vengono caricati
+prima, poi ogni record viene rilasciato durante l'elaborazione; export
+eccezionalmente grandi possono richiedere più memoria.
 
 Windows: metti `riordina_salute.py` e `AVVIA-Riordino-Salute.bat` in una
 cartella, doppio clic sul BAT, trascina nella finestra lo ZIP del Takeout
