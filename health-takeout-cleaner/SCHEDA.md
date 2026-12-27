@@ -103,8 +103,9 @@ python riordina_salute.py takeout.zip --dettaglio completo
   frequenza cardiaca, temperatura, SpO2 e simili. File molto grandi; di
   norma queste serie sono aggregate per giorno.
 
-I file grandi sono letti in streaming, quindi il tool gira anche su PC con
-poca memoria.
+I CSV grandi sono letti in streaming. Gli array JSON Fitbit vengono caricati
+prima, poi ogni record viene rilasciato durante l'elaborazione; export
+eccezionalmente grandi possono richiedere più memoria.
 
 ## Limiti noti
 

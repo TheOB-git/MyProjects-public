@@ -8,11 +8,11 @@ Legge uno ZIP o una cartella estratta, non modifica mai l'originale e produce:
   sonno.csv, registro-deduplicazioni.csv, anomalie.csv, rapporto.md/.html
 
 Solo libreria standard Python 3.9+. Pensato per computer modesti:
-i file grandi vengono letti in streaming e le metriche ad alta frequenza
+i CSV grandi vengono letti in streaming e le metriche ad alta frequenza
 (frequenza cardiaca ecc.) sono aggregate per giorno, salvo --dettaglio completo.
 """
 import argparse, csv, io, json, math, os, re, sys, zipfile
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -67,6 +67,8 @@ PLAUSIBILE = {
     "passi": (0, 100000), "velocita": (0, 120),
 }
 ALTA_FREQUENZA = {"frequenza_cardiaca", "temperatura_pelle", "spo2", "hrv_rmssd", "velocita"}
+SOGLIA_POTATURA_PASSI = 300_000
+INTERVALLO_POTATURA_PASSI = 100_000
 
 
 def parse_ts(s):
@@ -128,6 +130,7 @@ class Raccoglitore:
         self.writers = {}
         self.stream_stats = {}   # metrica -> [righe, data_min, data_max]
         self.minuti_passi = {}
+        self.prossima_potatura_passi = SOGLIA_POTATURA_PASSI
 
     def _scrivi_punto(self, metrica, loc, valore, unita, sorgente, origine):
         if self.out_dir is None:
@@ -175,10 +178,12 @@ class Raccoglitore:
                                         f"stesso minuto e valore gia registrato da {self.minuti_passi[k]}"])
                     return
                 self.minuti_passi.setdefault(k, sorgente)
-                if len(self.minuti_passi) > 300000:
+                if len(self.minuti_passi) >= self.prossima_potatura_passi:
                     limite = minuto - timedelta(days=3)
                     self.minuti_passi = {kk: vv for kk, vv in self.minuti_passi.items()
                                          if kk[0] >= limite}
+                    self.prossima_potatura_passi = (
+                        len(self.minuti_passi) + INTERVALLO_POTATURA_PASSI)
             self._scrivi_punto(metrica, loc, valore, unita, sorgente, origine)
             giorno = loc.date().isoformat()
             a = self.aggregati[metrica].setdefault(giorno, [0.0, 0, valore, valore, Counter(), unita])
@@ -245,6 +250,42 @@ def dedupe_passi_sovrapposti(r):
         visti.setdefault(k, p["sorgente"])
         tenuti.append(p)
     r.punti["passi"] = tenuti
+
+
+def dedupe_sonno(r, finestra_minuti=30):
+    """Deduplica notti ordinate usando solo le sorgenti nella finestra attiva."""
+    r.sonno.sort(key=lambda s: s["_dt"])
+    tenute = []
+    attive = deque()
+    per_fonte = defaultdict(deque)
+    finestra = timedelta(minutes=finestra_minuti)
+
+    for sonno in r.sonno:
+        limite = sonno["_dt"] - finestra
+        while attive and attive[0]["_dt"] < limite:
+            scaduto = attive.popleft()
+            coda = per_fonte[scaduto["fonte"]]
+            coda.popleft()
+            if not coda:
+                del per_fonte[scaduto["fonte"]]
+
+        duplicato = min(
+            (coda[0] for fonte, coda in per_fonte.items()
+             if fonte != sonno["fonte"]),
+            key=lambda s: s["_dt"],
+            default=None,
+        )
+        if duplicato:
+            r.dedupe.append(["sonno", sonno["inizio"], sonno.get("minuti_sonno"),
+                             sonno["fonte"], sonno["origine"],
+                             f"stessa notte gia presente da {duplicato['fonte']}"])
+            continue
+
+        tenute.append(sonno)
+        attive.append(sonno)
+        per_fonte[sonno["fonte"]].append(sonno)
+
+    r.sonno = tenute
 
 
 # ---------------------------------------------------------------- parser
@@ -416,7 +457,9 @@ def parse_fitbit(src, r, nome):
     if not isinstance(dati, list):
         return False
     _k, metrica, unita = scelta
-    for rec in dati:
+    for indice in range(len(dati)):
+        rec = dati[indice]
+        dati[indice] = None
         if not isinstance(rec, dict):
             continue
         dt = parse_ts(str(rec.get("dateTime") or rec.get("startTime") or ""))
@@ -615,19 +658,8 @@ def main():
 
     dedupe_ravvicinati(r, "peso")
     r.chiudi_writer()
-    # sonno duplicato tra Fit e Health: stessa notte, inizio entro 30 minuti
-    r.sonno.sort(key=lambda s: s["_dt"])
-    sonno_tenuto = []
-    for s in r.sonno:
-        dup = next((t for t in sonno_tenuto
-                    if abs((s["_dt"] - t["_dt"]).total_seconds()) <= 1800
-                    and t["fonte"] != s["fonte"]), None)
-        if dup:
-            r.dedupe.append(["sonno", s["inizio"], s.get("minuti_sonno"), s["fonte"],
-                             s["origine"], f"stessa notte gia presente da {dup['fonte']}"])
-        else:
-            sonno_tenuto.append(s)
-    r.sonno = sonno_tenuto
+    # Sonno duplicato tra fonti: stessa notte, inizio entro 30 minuti.
+    dedupe_sonno(r)
     r.sessioni.sort(key=lambda s: s["_dt"])
 
     # metriche puntuali

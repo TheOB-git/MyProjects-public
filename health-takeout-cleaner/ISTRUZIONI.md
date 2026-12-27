@@ -9,7 +9,9 @@ sonno, rapporto con grafici. L'originale non viene mai modificato.
 
 1. Installa Python 3 da python.org, spuntando "Add python.exe to PATH".
    Nessuna libreria aggiuntiva: solo libreria standard. Gira anche su PC con
-   4 GB di RAM, perché i file grandi sono letti in streaming.
+   I CSV grandi sono letti in streaming; gli array JSON Fitbit vengono
+   caricati prima e poi rilasciati record per record. Export eccezionalmente
+   grandi possono comunque richiedere più memoria.
 2. Metti `riordina_salute.py` e `AVVIA-Riordino-Salute.bat` in una cartella.
 3. Doppio clic sul BAT, trascina nella finestra lo ZIP del Takeout
    (oppure la cartella già estratta) e premi Invio.
@@ -87,8 +89,10 @@ dati. I CSV prodotti contengono dati sanitari personali: trattali come tali.
 Local tool that turns a Google Takeout (Fit / Google Health) or Fitbit export
 into clean, reusable data: full inventory, per-metric CSV files, deduplication
 log, one-row-per-day summary (join key: `data`), sessions, sleep, and an HTML
-report with charts. Python 3 standard library only, streaming reads, works on
-low-memory PCs, never modifies the original export, no network access.
+report with charts. Python 3 standard library only. Large CSVs are read in
+streaming; Fitbit JSON arrays are loaded first, then records are released as
+they are processed, so unusually large exports may still need more memory.
+The tool never modifies the original export and uses no network access.
 Metrics are discovered from the export itself, so accounts with different
 devices or missing metrics are handled gracefully.
 

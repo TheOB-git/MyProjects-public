@@ -100,7 +100,9 @@ python riordina_salute.py takeout.zip --dettaglio completo
   rate, temperature, SpO2 and similar. Very large files; by default these
   series are aggregated per day.
 
-Large files are read in streaming, so it runs on low-memory PCs too.
+Large CSV files are read in streaming. Fitbit JSON arrays are loaded first,
+then records are released as they are processed; unusually large exports may
+still need more memory.
 
 ## Known limits
 
